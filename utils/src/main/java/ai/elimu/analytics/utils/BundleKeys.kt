@@ -29,6 +29,8 @@ object BundleKeys {
 
     // Literacy AssessmentEvent/LearningEvent
     const val KEY_LITERACY_SKILL = "literacy_skill"
+    const val KEY_CONTENT_IDS = "content_ids"
+    const val KEY_CONTENT_TYPE = "content_type"
 
     // LetterSound AssessmentEvent/LearningEvent
     @Deprecated("Will be replaced by `letterSoundLetters`")
