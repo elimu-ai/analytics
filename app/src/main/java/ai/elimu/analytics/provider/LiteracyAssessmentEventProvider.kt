@@ -102,6 +102,8 @@ class LiteracyAssessmentEventProvider : ContentProvider() {
             putString(BundleKeys.KEY_TIME_SPENT_MS, LiteracyAssessmentEvent::timeSpentMs.name)
             putString(BundleKeys.KEY_ADDITIONAL_DATA, LiteracyAssessmentEvent::additionalData.name)
             putString(BundleKeys.KEY_LITERACY_SKILL, LiteracyAssessmentEvent::literacySkill.name)
+            putString(BundleKeys.KEY_CONTENT_IDS, LiteracyAssessmentEvent::contentIds.name)
+            putString(BundleKeys.KEY_CONTENT_TYPE, LiteracyAssessmentEvent::contentType.name)
         }
         return bundle
     }
