@@ -4,6 +4,8 @@ import ai.elimu.analytics.BuildConfig
 import ai.elimu.analytics.db.RoomDb
 import ai.elimu.analytics.entity.LiteracyAssessmentEvent
 import ai.elimu.analytics.utils.BundleKeys
+import ai.elimu.model.v2.enums.analytics.ContentType
+import ai.elimu.model.v2.enums.content.LiteracySkill
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.UriMatcher
@@ -18,11 +20,13 @@ class LiteracyAssessmentEventProvider : ContentProvider() {
         private const val AUTHORITY = BuildConfig.APPLICATION_ID + ".provider.literacy_assessment_event_provider"
         private const val TABLE = "events"
         private const val CODE_EVENTS = 1
+        private const val CODE_EVENTS_BY_CONTENT_IDS = 2
 
         private val MATCHER = UriMatcher(UriMatcher.NO_MATCH)
 
         init {
             MATCHER.addURI(AUTHORITY, TABLE, CODE_EVENTS)
+            MATCHER.addURI(AUTHORITY, "${TABLE}/*/*/*", CODE_EVENTS_BY_CONTENT_IDS) // E.g. "/LETTER_IDENTIFICATION/3,8,7/LETTER_SOUND"
         }
     }
 
@@ -57,6 +61,27 @@ class LiteracyAssessmentEventProvider : ContentProvider() {
             cursor.setNotificationUri(context.contentResolver, uri)
             cursor.extras = prepareBundle()
             return cursor
+        } else if (code == CODE_EVENTS_BY_CONTENT_IDS) {
+            val pathSegments = uri.pathSegments
+            Timber.i("pathSegments: ${pathSegments}")
+
+            // Segment 1: LiteracySkill (e.g., "LETTER_IDENTIFICATION")
+            val literacySkill = LiteracySkill.valueOf(pathSegments[1])
+
+            // Segment 2: Content IDs (e.g., "3,8,7")
+            val contentIdsAsString = pathSegments[2]
+
+            // Segment 3: ContentType (e.g., "LETTER_SOUND")
+            val contentType = ContentType.valueOf(pathSegments[3])
+
+            // Get the Room Cursor
+            val roomDb = RoomDb.getDatabase(context)
+            val literacyAssessmentEventDao = roomDb.literacyAssessmentEventDao()
+            val cursor = literacyAssessmentEventDao.loadAllByContentIds(literacySkill, contentType, contentIdsAsString)
+            Timber.i("cursor: ${cursor}")
+            cursor.setNotificationUri(context.contentResolver, uri)
+            cursor.extras = prepareBundle()
+            return cursor
         } else {
             throw IllegalArgumentException("Unknown URI: $uri")
         }
@@ -77,6 +102,8 @@ class LiteracyAssessmentEventProvider : ContentProvider() {
             putString(BundleKeys.KEY_TIME_SPENT_MS, LiteracyAssessmentEvent::timeSpentMs.name)
             putString(BundleKeys.KEY_ADDITIONAL_DATA, LiteracyAssessmentEvent::additionalData.name)
             putString(BundleKeys.KEY_LITERACY_SKILL, LiteracyAssessmentEvent::literacySkill.name)
+            putString(BundleKeys.KEY_CONTENT_IDS, LiteracyAssessmentEvent::contentIds.name)
+            putString(BundleKeys.KEY_CONTENT_TYPE, LiteracyAssessmentEvent::contentType.name)
         }
         return bundle
     }

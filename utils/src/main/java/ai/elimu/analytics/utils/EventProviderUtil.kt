@@ -1,12 +1,16 @@
 package ai.elimu.analytics.utils
 
 import ai.elimu.analytics.utils.converter.CursorToLetterSoundAssessmentEventGsonConverter
+import ai.elimu.analytics.utils.converter.CursorToLiteracyAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToNumberAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToNumberLearningEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToVideoLearningEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToWordAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToWordLearningEventGsonConverter
+import ai.elimu.model.v2.enums.analytics.ContentType
+import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.gson.analytics.LetterSoundAssessmentEventGson
+import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.NumberAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.NumberLearningEventGson
 import ai.elimu.model.v2.gson.analytics.VideoLearningEventGson
@@ -22,6 +26,48 @@ import androidx.core.net.toUri
 object EventProviderUtil {
     
     private const val TAG = "EventProviderUtil"
+
+    fun getLiteracyAssessmentEventGsons(literacySkill: LiteracySkill, contentIds: List<Long>, contentType: ContentType, context: Context, analyticsApplicationId: String): List<LiteracyAssessmentEventGson> {
+        Log.i(TAG, "getLiteracyAssessmentEventGsons")
+
+        val contentIdsAsString = contentIds.joinToString(",")
+        Log.i(TAG, "contentIdsAsString: ${contentIdsAsString}")
+
+        val assessmentEventGsons: MutableList<LiteracyAssessmentEventGson> = ArrayList()
+
+        val assessmentEventsUri = ("content://${analyticsApplicationId}.provider.literacy_assessment_event_provider/events/${literacySkill}/${contentIdsAsString}/${contentType}").toUri()
+        Log.i(TAG, "assessmentEventsUri: ${assessmentEventsUri}")
+
+        val assessmentEventsCursor = context.contentResolver.query(assessmentEventsUri, null, null, null, null)
+        Log.i(TAG, "assessmentEventsCursor: ${assessmentEventsCursor}")
+        if (assessmentEventsCursor == null) {
+            Log.e(TAG, "assessmentEventsCursor == null")
+            Toast.makeText(context, "assessmentEventsCursor == null", Toast.LENGTH_LONG).show()
+        } else {
+            Log.i(TAG, "assessmentEventsCursor.count: " + assessmentEventsCursor.count)
+            if (assessmentEventsCursor.count == 0) {
+                Log.e(TAG, "assessmentEventsCursor.count == 0")
+            } else {
+                var isLast: Boolean = false
+                while (!isLast) {
+                    assessmentEventsCursor.moveToNext()
+
+                    // Convert from Room to Gson
+                    val assessmentEventGson = CursorToLiteracyAssessmentEventGsonConverter.getLiteracyAssessmentEventGson(assessmentEventsCursor)
+
+                    assessmentEventGsons.add(assessmentEventGson)
+
+                    isLast = assessmentEventsCursor.isLast
+                }
+
+                assessmentEventsCursor.close()
+                Log.i(TAG, "assessmentEventsCursor.isClosed: " + assessmentEventsCursor.isClosed)
+            }
+        }
+        Log.i(TAG, "assessmentEventGsons.size: " + assessmentEventGsons.size)
+
+        return assessmentEventGsons
+    }
 
     fun getLetterSoundAssessmentEventGsons(context: Context, analyticsApplicationId: String): List<LetterSoundAssessmentEventGson> {
         Log.i(TAG, "getLetterSoundAssessmentEventGsons")
