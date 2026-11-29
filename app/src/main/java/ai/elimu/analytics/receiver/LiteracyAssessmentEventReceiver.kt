@@ -4,6 +4,7 @@ import ai.elimu.analytics.db.RoomDb
 import ai.elimu.analytics.entity.LiteracyAssessmentEvent
 import ai.elimu.analytics.utils.BundleKeys
 import ai.elimu.analytics.utils.research.ExperimentAssignmentHelper
+import ai.elimu.model.v2.enums.analytics.ContentType
 import ai.elimu.model.v2.enums.content.LiteracySkill
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -11,6 +12,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
 import android.text.TextUtils
+import org.json.JSONObject
 import timber.log.Timber
 import java.util.Calendar
 
@@ -69,6 +71,16 @@ class LiteracyAssessmentEventReceiver : BroadcastReceiver() {
             }
             val literacySkill: LiteracySkill = LiteracySkill.valueOf(literacySkillName)
             event.literacySkill = literacySkill
+
+            if (literacySkill == LiteracySkill.LETTER_IDENTIFICATION) {
+                val additionalDataJSONObject = JSONObject(additionalData)
+                if (!additionalDataJSONObject.has("letter_sound_id")) {
+                    throw IllegalArgumentException("Missing letter_sound_id")
+                }
+                val letterSoundId: Long = additionalDataJSONObject.getLong("letter_sound_id")
+                event.contentIds = listOf(letterSoundId)
+                event.contentType = ContentType.LETTER_SOUND
+            }
 
             // Store the event in the database
             val roomDb = RoomDb.getDatabase(context)

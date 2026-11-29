@@ -24,6 +24,7 @@ import ai.elimu.analytics.dao.VideoLearningEventDao;
 import ai.elimu.analytics.dao.WordAssessmentEventDao;
 import ai.elimu.analytics.dao.WordLearningEventDao;
 import ai.elimu.analytics.db.converter.LongCalendarConverter;
+import ai.elimu.analytics.db.converter.LongListConverter;
 import ai.elimu.analytics.db.converter.StringArrayConverter;
 import ai.elimu.analytics.db.converter.StringListConverter;
 import ai.elimu.analytics.entity.LetterSoundAssessmentEvent;
@@ -38,7 +39,7 @@ import ai.elimu.analytics.entity.WordAssessmentEvent;
 import ai.elimu.analytics.entity.WordLearningEvent;
 import timber.log.Timber;
 
-@Database(version = 3, entities = {
+@Database(version = 4, entities = {
         LiteracyAssessmentEvent.class,
         LiteracyLearningEvent.class,
 
@@ -57,6 +58,7 @@ import timber.log.Timber;
 })
 @TypeConverters({
         LongCalendarConverter.class,
+        LongListConverter.class,
         StringArrayConverter.class,
         StringListConverter.class
 })
@@ -94,7 +96,8 @@ public abstract class RoomDb extends RoomDatabase {
                             .addMigrations(
                                     // See https://developer.android.com/training/data-storage/room/migrating-db-versions
                                     MIGRATION_1_2,
-                                    MIGRATION_2_3
+                                    MIGRATION_2_3,
+                                    MIGRATION_3_4
                             )
                             .build();
                 }
@@ -121,6 +124,21 @@ public abstract class RoomDb extends RoomDatabase {
             Timber.i("migrate (" + database.getVersion() + " --> 3)");
 
             String sql = "CREATE TABLE IF NOT EXISTS `LiteracyAssessmentEvent` (`literacySkill` TEXT NOT NULL, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)";
+            Timber.i("sql: %s", sql);
+            database.execSQL(sql);
+        }
+    };
+
+    private static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            Timber.i("migrate (" + database.getVersion() + " --> 4)");
+
+            String sql = "ALTER TABLE `LiteracyAssessmentEvent` ADD COLUMN `contentIds` TEXT";
+            Timber.i("sql: %s", sql);
+            database.execSQL(sql);
+
+            sql = "ALTER TABLE `LiteracyAssessmentEvent` ADD COLUMN `contentType` TEXT";
             Timber.i("sql: %s", sql);
             database.execSQL(sql);
         }
