@@ -80,6 +80,14 @@ class LiteracyAssessmentEventReceiver : BroadcastReceiver() {
                 val letterSoundId: Long = additionalDataJSONObject.getLong("letter_sound_id")
                 event.contentIds = listOf(letterSoundId)
                 event.contentType = ContentType.LETTER_SOUND
+            } else if (literacySkill == LiteracySkill.PHONEMIC_AWARENESS) {
+                val additionalDataJSONObject = JSONObject(additionalData)
+                if (!additionalDataJSONObject.has("sound_id")) {
+                    throw IllegalArgumentException("Missing sound_id")
+                }
+                val soundId: Long = additionalDataJSONObject.getLong("sound_id")
+                event.contentIds = listOf(soundId)
+                event.contentType = ContentType.SOUND
             }
 
             // Store the event in the database

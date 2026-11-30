@@ -83,7 +83,7 @@ object CursorToLiteracyAssessmentEventGsonConverter {
 
         val columnNameContentIds = bundle.getString(BundleKeys.KEY_CONTENT_IDS)
         val columnContentIds: Int = cursor.getColumnIndex(columnNameContentIds)
-        if (columnContentIds != -1) {
+        if (columnContentIds != -1 && !cursor.isNull(columnContentIds)) {
             // Convert from String to List<Long> (see LongListConverter.kt)
             val contentIdsAsString: String = cursor.getString(columnContentIds)
             Log.i(TAG, "contentIdsAsString: ${contentIdsAsString}")
@@ -94,7 +94,7 @@ object CursorToLiteracyAssessmentEventGsonConverter {
 
         val columnNameContentType = bundle.getString(BundleKeys.KEY_CONTENT_TYPE)
         val columnContentType: Int = cursor.getColumnIndex(columnNameContentType)
-        if (columnContentType != -1) {
+        if (columnContentType != -1 && !cursor.isNull(columnContentType)) {
             val contentTypeAsString: String = cursor.getString(columnContentType)
             Log.i(TAG, "contentTypeAsString: ${contentTypeAsString}")
             val contentType: ContentType = ContentType.valueOf(contentTypeAsString)
