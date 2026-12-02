@@ -62,6 +62,7 @@ object LearningEventUtil {
      * @param context Needed to fetch the `packageName` of the application where the event occurred.
      * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
      */
+    @Deprecated("Replaced by reportLiteracyLearningEvent")
     fun reportLetterSoundLearningEvent(
         letterSoundGson: LetterSoundGson,
         additionalData: JSONObject? = null,
@@ -106,6 +107,7 @@ object LearningEventUtil {
      * @param context Needed to fetch the `packageName` of the application where the event occurred.
      * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
      */
+    @Deprecated("Replaced by reportLiteracyLearningEvent")
     fun reportWordLearningEvent(
         wordGson: WordGson,
         additionalData: JSONObject? = null,
@@ -140,6 +142,7 @@ object LearningEventUtil {
      * @param context Needed to fetch the `packageName` of the application where the event occurred.
      * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
      */
+    @Deprecated("Replaced by reportLiteracyLearningEvent")
     fun reportStoryBookLearningEvent(
         storyBookGson: StoryBookGson,
         additionalData: JSONObject? = null,

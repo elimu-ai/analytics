@@ -65,6 +65,7 @@ object AssessmentEventUtil {
      * @param context Needed to fetch the `packageName` of the application where the event occurred.
      * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
      */
+    @Deprecated("Replaced by reportLiteracyAssessmentEvent")
     fun reportLetterSoundAssessmentEvent(
         letterSoundGson: LetterSoundGson,
         masteryScore: Float,
@@ -115,6 +116,7 @@ object AssessmentEventUtil {
      * @param context Needed to fetch the `packageName` of the application where the event occurred.
      * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
      */
+    @Deprecated("Replaced by reportLiteracyAssessmentEvent")
     fun reportWordAssessmentEvent(
         wordGson: WordGson,
         masteryScore: Float,
