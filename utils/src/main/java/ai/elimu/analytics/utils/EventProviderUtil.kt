@@ -69,6 +69,7 @@ object EventProviderUtil {
         return assessmentEventGsons
     }
 
+    @Deprecated("Replaced by getLiteracyAssessmentEventGsons")
     fun getLetterSoundAssessmentEventGsons(context: Context, analyticsApplicationId: String): List<LetterSoundAssessmentEventGson> {
         Log.i(TAG, "getLetterSoundAssessmentEventGsons")
 
@@ -107,6 +108,7 @@ object EventProviderUtil {
         return letterSoundAssessmentEventGsons
     }
 
+    @Deprecated("Replaced by getLiteracyAssessmentEventGsons")
     fun getLetterSoundAssessmentEventGsonsByLetterSound(letterSoundGson: LetterSoundGson, context: Context, analyticsApplicationId: String): List<LetterSoundAssessmentEventGson> {
         Log.i(TAG, "getLetterSoundAssessmentEventGsonsByLetterSound")
 
@@ -264,6 +266,7 @@ object EventProviderUtil {
         return wordIdsSet
     }
 
+    @Deprecated("Replaced by getLiteracyAssessmentEventGsons")
     fun getWordAssessmentEventGsons(context: Context, analyticsApplicationId: String): List<WordAssessmentEventGson> {
         Log.i(TAG, "getWordAssessmentEventGsons")
 
@@ -325,6 +328,7 @@ object EventProviderUtil {
         return wordAssessmentEventGsons
     }
 
+    @Deprecated("Replaced by getLiteracyAssessmentEventGsons")
     fun getWordAssessmentEventGsonsByWord(wordGson: WordGson, context: Context, analyticsApplicationId: String): List<WordAssessmentEventGson> {
         Log.i(TAG, "getWordAssessmentEventGsonsByWord")
 
