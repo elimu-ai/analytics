@@ -46,6 +46,13 @@
                 <action android:name="ai.elimu.intent.action.LITERACY_LEARNING_EVENT" />
             </intent-filter>
         </receiver>
+        <receiver android:name=".receiver.NumeracyLearningEventReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="ai.elimu.intent.action.NUMERACY_LEARNING_EVENT" />
+            </intent-filter>
+        </receiver>
         <receiver android:name=".receiver.LetterSoundLearningEventReceiver"
             android:enabled="true"
             android:exported="true">
