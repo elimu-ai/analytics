@@ -32,6 +32,9 @@ object BundleKeys {
     const val KEY_CONTENT_IDS = "content_ids"
     const val KEY_CONTENT_TYPE = "content_type"
 
+    // Numeracy LearningEvent
+    const val KEY_NUMERACY_SKILL = "numeracy_skill"
+
     // LetterSound AssessmentEvent/LearningEvent
     @Deprecated("Will be replaced by `letterSoundLetters`")
     const val KEY_LETTER_SOUND_LETTER_TEXTS = "letter_sound_letter_texts"
