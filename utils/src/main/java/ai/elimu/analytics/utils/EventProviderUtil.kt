@@ -4,15 +4,18 @@ import ai.elimu.analytics.utils.converter.CursorToLetterSoundAssessmentEventGson
 import ai.elimu.analytics.utils.converter.CursorToLiteracyAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToNumberAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToNumberLearningEventGsonConverter
+import ai.elimu.analytics.utils.converter.CursorToNumeracyAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToVideoLearningEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToWordAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToWordLearningEventGsonConverter
 import ai.elimu.model.v2.enums.analytics.ContentType
 import ai.elimu.model.v2.enums.content.LiteracySkill
+import ai.elimu.model.v2.enums.content.NumeracySkill
 import ai.elimu.model.v2.gson.analytics.LetterSoundAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.NumberAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.NumberLearningEventGson
+import ai.elimu.model.v2.gson.analytics.NumeracyAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.VideoLearningEventGson
 import ai.elimu.model.v2.gson.analytics.WordAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.WordLearningEventGson
@@ -54,6 +57,48 @@ object EventProviderUtil {
 
                     // Convert from Room to Gson
                     val assessmentEventGson = CursorToLiteracyAssessmentEventGsonConverter.getLiteracyAssessmentEventGson(assessmentEventsCursor)
+
+                    assessmentEventGsons.add(assessmentEventGson)
+
+                    isLast = assessmentEventsCursor.isLast
+                }
+
+                assessmentEventsCursor.close()
+                Log.i(TAG, "assessmentEventsCursor.isClosed: " + assessmentEventsCursor.isClosed)
+            }
+        }
+        Log.i(TAG, "assessmentEventGsons.size: " + assessmentEventGsons.size)
+
+        return assessmentEventGsons
+    }
+
+    fun getNumeracyAssessmentEventGsons(numeracySkill: NumeracySkill, contentIds: List<Long>, contentType: ContentType, context: Context, analyticsApplicationId: String): List<NumeracyAssessmentEventGson> {
+        Log.i(TAG, "getNumeracyAssessmentEventGsons")
+
+        val contentIdsAsString = contentIds.joinToString(",")
+        Log.i(TAG, "contentIdsAsString: ${contentIdsAsString}")
+
+        val assessmentEventGsons: MutableList<NumeracyAssessmentEventGson> = ArrayList()
+
+        val assessmentEventsUri = ("content://${analyticsApplicationId}.provider.numeracy_assessment_event_provider/events/${numeracySkill}").toUri()
+        Log.i(TAG, "assessmentEventsUri: ${assessmentEventsUri}")
+
+        val assessmentEventsCursor = context.contentResolver.query(assessmentEventsUri, null, null, null, null)
+        Log.i(TAG, "assessmentEventsCursor: ${assessmentEventsCursor}")
+        if (assessmentEventsCursor == null) {
+            Log.e(TAG, "assessmentEventsCursor == null")
+            Toast.makeText(context, "assessmentEventsCursor == null", Toast.LENGTH_LONG).show()
+        } else {
+            Log.i(TAG, "assessmentEventsCursor.count: " + assessmentEventsCursor.count)
+            if (assessmentEventsCursor.count == 0) {
+                Log.e(TAG, "assessmentEventsCursor.count == 0")
+            } else {
+                var isLast: Boolean = false
+                while (!isLast) {
+                    assessmentEventsCursor.moveToNext()
+
+                    // Convert from Room to Gson
+                    val assessmentEventGson = CursorToNumeracyAssessmentEventGsonConverter.getNumeracyAssessmentEventGson(assessmentEventsCursor)
 
                     assessmentEventGsons.add(assessmentEventGson)
 
@@ -451,6 +496,7 @@ object EventProviderUtil {
         return videoLearningEventGSONs
     }
 
+    @Deprecated("Replaced by getNumeracyAssessmentEventGsons")
     fun getNumberAssessmentEventGsons(context: Context, analyticsApplicationId: String): List<NumberAssessmentEventGson> {
         Log.i(TAG, "getNumberAssessmentEventGsons")
 

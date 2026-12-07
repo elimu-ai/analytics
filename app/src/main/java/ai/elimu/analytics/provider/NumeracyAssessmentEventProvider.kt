@@ -4,6 +4,7 @@ import ai.elimu.analytics.BuildConfig
 import ai.elimu.analytics.db.RoomDb
 import ai.elimu.analytics.entity.NumeracyAssessmentEvent
 import ai.elimu.analytics.utils.BundleKeys
+import ai.elimu.model.v2.enums.content.NumeracySkill
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.UriMatcher
@@ -18,11 +19,13 @@ class NumeracyAssessmentEventProvider : ContentProvider() {
         private const val AUTHORITY = BuildConfig.APPLICATION_ID + ".provider.numeracy_assessment_event_provider"
         private const val TABLE = "events"
         private const val CODE_EVENTS = 1
+        private const val CODE_SKILL = 2
 
         private val MATCHER = UriMatcher(UriMatcher.NO_MATCH)
 
         init {
             MATCHER.addURI(AUTHORITY, TABLE, CODE_EVENTS)
+            MATCHER.addURI(AUTHORITY, "${TABLE}/*", CODE_SKILL) // E.g. "/ORAL_COUNTING"
         }
     }
 
@@ -54,6 +57,22 @@ class NumeracyAssessmentEventProvider : ContentProvider() {
             val numeracyAssessmentEventDao = roomDb.numeracyAssessmentEventDao()
             val cursor = numeracyAssessmentEventDao.loadAllOrderedByTimestampDesc()
             Timber.i("cursor: $cursor")
+            cursor.setNotificationUri(context.contentResolver, uri)
+            cursor.extras = prepareBundle()
+            return cursor
+        } else if (code == CODE_SKILL) {
+            // Extract the numeracy skill from the URI
+            val pathSegments = uri.pathSegments
+            Timber.i("pathSegments: ${pathSegments}")
+            val numeracySkillAsString = pathSegments[1]
+            val numeracySkill = NumeracySkill.valueOf(numeracySkillAsString)
+            Timber.i("numeracySkill: ${numeracySkill}")
+
+            // Get the Room Cursor
+            val roomDb = RoomDb.getDatabase(context)
+            val numeracyAssessmentEventDao = roomDb.numeracyAssessmentEventDao()
+            val cursor = numeracyAssessmentEventDao.loadAllBySkill(numeracySkill)
+            Timber.i("cursor: ${cursor}")
             cursor.setNotificationUri(context.contentResolver, uri)
             cursor.extras = prepareBundle()
             return cursor
