@@ -111,6 +111,11 @@
         </receiver>
 
         <provider
+            android:name=".provider.NumeracyAssessmentEventProvider"
+            android:authorities="${applicationId}.provider.numeracy_assessment_event_provider"
+            android:enabled="true"
+            android:exported="true" />
+        <provider
             android:name=".provider.LiteracyAssessmentEventProvider"
             android:authorities="${applicationId}.provider.literacy_assessment_event_provider"
             android:enabled="true"
