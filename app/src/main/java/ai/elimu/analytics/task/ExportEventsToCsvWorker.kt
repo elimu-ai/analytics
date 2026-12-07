@@ -40,19 +40,20 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
     override fun doWork(): Result {
         Timber.i("doWork")
 
-        exportLiteracyLearningEvents()
         exportLiteracyAssessmentEvents()
+        exportLiteracyLearningEvents()
 
+        exportNumeracyAssessmentEvents()
         exportNumeracyLearningEvents()
 
-        exportLetterSoundLearningEvents()
         exportLetterSoundAssessmentEvents()
+        exportLetterSoundLearningEvents()
 
-        exportWordLearningEvents()
         exportWordAssessmentEvents()
+        exportWordLearningEvents()
 
-        exportNumberLearningEvents();
         exportNumberAssessmentEvents()
+        exportNumberLearningEvents();
 
         exportStoryBookLearningEvents()
 
@@ -181,6 +182,69 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
         }
 
         Timber.i("exportLiteracyLearningEvents complete!")
+    }
+
+    private fun exportNumeracyAssessmentEvents() {
+        Timber.i("exportNumeracyAssessmentEvents")
+
+        // Read all the events from the database
+        val roomDb = RoomDb.getDatabase(applicationContext)
+        val numeracyAssessmentEventDao = roomDb.numeracyAssessmentEventDao()
+        val events = numeracyAssessmentEventDao.loadAllOrderedByTimestampAsc()
+        Timber.i("events.size: ${events.size}")
+
+        // Generate one CSV file per day of events, e.g:
+        //   lang-THA/numeracy-assessment-events/5b7c682a12ecbe2e_4000021_numeracy-assessment-events_2025-06-29.csv
+        //   lang-THA/numeracy-assessment-events/5b7c682a12ecbe2e_4000021_numeracy-assessment-events_2025-06-30.csv
+        var stringWriter: StringWriter? = null
+        var csvPrinter: CSVPrinter? = null
+        var dateOfPreviousEvent: String? = null
+        for (event in events) {
+            // Get the event's date in ISO format, e.g. "2025-06-29"
+            val date: String = eventDateFormat.format(event.timestamp.time)
+
+            // Prepare the CSV file path
+            val languageDir = File(applicationContext.filesDir, "lang-${SharedPreferencesHelper.getLanguage(applicationContext)}")
+            val eventsDir = File(languageDir, "numeracy-assessment-events")
+            val csvFile = File(eventsDir, "${event.androidId}_${BuildConfig.VERSION_CODE}_numeracy-assessment-events_${date}.csv")
+
+            if (date != dateOfPreviousEvent) {
+                // Reset file content, and prepare the headers for a new CSV file
+                Timber.i("csvFile: ${csvFile}")
+                stringWriter = StringWriter()
+                csvPrinter = CSVPrinter(stringWriter, CSVFormat.DEFAULT.builder().setHeader(
+                    "id",
+                    "timestamp",
+                    "package_name",
+                    "mastery_score",
+                    "time_spent_ms",
+                    "additional_data",
+                    "research_experiment",
+                    "experiment_group",
+                    "numeracy_skill"
+                ).get())
+            }
+            csvPrinter?.printRecord(
+                event.id,
+                event.timestamp.timeInMillis / 1_000,
+                event.packageName,
+                event.masteryScore,
+                event.timeSpentMs,
+                event.additionalData,
+                event.researchExperiment?.ordinal,
+                event.experimentGroup?.ordinal,
+                event.numeracySkill.ordinal
+            )
+            csvPrinter?.flush()
+
+            // Write the content to the CSV file
+            val csvFileContent = stringWriter.toString()
+            FileUtils.writeStringToFile(csvFile, csvFileContent, "UTF-8")
+
+            dateOfPreviousEvent = date
+        }
+
+        Timber.i("exportNumeracyAssessmentEvents complete!")
     }
 
     private fun exportNumeracyLearningEvents() {
