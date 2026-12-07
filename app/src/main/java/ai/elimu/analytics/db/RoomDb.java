@@ -172,11 +172,7 @@ public abstract class RoomDb extends RoomDatabase {
         public void migrate(@NonNull SupportSQLiteDatabase database) {
             Timber.i("migrate (" + database.getVersion() + " --> 6)");
 
-            String sql = "ALTER TABLE `NumeracyAssessmentEvent` ADD COLUMN `contentIds` TEXT";
-            Timber.i("sql: %s", sql);
-            database.execSQL(sql);
-
-            sql = "ALTER TABLE `NumeracyAssessmentEvent` ADD COLUMN `contentType` TEXT";
+            String sql = "CREATE TABLE IF NOT EXISTS `NumeracyAssessmentEvent` (`numeracySkill` TEXT NOT NULL, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)";
             Timber.i("sql: %s", sql);
             database.execSQL(sql);
         }
