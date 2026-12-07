@@ -5,7 +5,7 @@ import ai.elimu.model.v2.enums.content.LiteracySkill
 import androidx.room.Entity
 
 /**
- * An assessment of any type of literacy skill.
+ * Based on https://github.com/elimu-ai/webapp/blob/main/src/main/java/ai/elimu/entity/analytics/LiteracyAssessmentEvent.java
  */
 @Entity
 class LiteracyAssessmentEvent : AssessmentEvent() {

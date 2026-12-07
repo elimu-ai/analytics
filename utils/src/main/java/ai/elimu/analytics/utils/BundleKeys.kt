@@ -32,7 +32,7 @@ object BundleKeys {
     const val KEY_CONTENT_IDS = "content_ids"
     const val KEY_CONTENT_TYPE = "content_type"
 
-    // Numeracy LearningEvent
+    // Numeracy AssessmentEvent/LearningEvent
     const val KEY_NUMERACY_SKILL = "numeracy_skill"
 
     // LetterSound AssessmentEvent/LearningEvent
