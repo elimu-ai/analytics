@@ -72,15 +72,15 @@ object EventProviderUtil {
         return assessmentEventGsons
     }
 
-    fun getNumeracyAssessmentEventGsons(numeracySkill: NumeracySkill, contentIds: List<Long>, contentType: ContentType, context: Context, analyticsApplicationId: String): List<NumeracyAssessmentEventGson> {
+    fun getNumeracyAssessmentEventGsons(numeracySkill: NumeracySkill, numberValues: List<Int>, context: Context, analyticsApplicationId: String): List<NumeracyAssessmentEventGson> {
         Log.i(TAG, "getNumeracyAssessmentEventGsons")
 
-        val contentIdsAsString = contentIds.joinToString(",")
-        Log.i(TAG, "contentIdsAsString: ${contentIdsAsString}")
+        val numberValuesAsString = numberValues.joinToString(",")
+        Log.i(TAG, "numberValuesAsString: ${numberValuesAsString}")
 
         val assessmentEventGsons: MutableList<NumeracyAssessmentEventGson> = ArrayList()
 
-        val assessmentEventsUri = ("content://${analyticsApplicationId}.provider.numeracy_assessment_event_provider/events/${numeracySkill}").toUri()
+        val assessmentEventsUri = ("content://${analyticsApplicationId}.provider.numeracy_assessment_event_provider/events/${numeracySkill}/${numberValuesAsString}").toUri()
         Log.i(TAG, "assessmentEventsUri: ${assessmentEventsUri}")
 
         val assessmentEventsCursor = context.contentResolver.query(assessmentEventsUri, null, null, null, null)
