@@ -72,17 +72,15 @@ class NumeracyAssessmentEventReceiver : BroadcastReceiver() {
             val numeracySkill: NumeracySkill = NumeracySkill.valueOf(numeracySkillName)
             event.numeracySkill = numeracySkill
 
-            if (numeracySkill == NumeracySkill.ORAL_COUNTING) {
-                val additionalDataJSONObject = JSONObject(additionalData)
-                if (!additionalDataJSONObject.has("number_values")) {
-                    throw IllegalArgumentException("Missing number_values")
-                }
-                val numberValuesArray: JSONArray = additionalDataJSONObject.getJSONArray("number_values")
-                val numberValues: List<Int> = (0 until numberValuesArray.length()).map { i ->
-                    numberValuesArray.getInt(i)
-                }
-                event.numberValues = numberValues
+            val additionalDataJSONObject = JSONObject(additionalData)
+            if (!additionalDataJSONObject.has("number_values")) {
+                throw IllegalArgumentException("Missing number_values")
             }
+            val numberValuesArray: JSONArray = additionalDataJSONObject.getJSONArray("number_values")
+            val numberValues: List<Int> = (0 until numberValuesArray.length()).map { i ->
+                numberValuesArray.getInt(i)
+            }
+            event.numberValues = numberValues
 
             // Store the event in the database
             val roomDb = RoomDb.getDatabase(context)
