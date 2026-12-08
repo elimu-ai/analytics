@@ -21,6 +21,9 @@ interface NumeracyAssessmentEventDao {
     @Query("SELECT * FROM NumeracyAssessmentEvent WHERE numeracySkill = :numeracySkill ORDER BY timestamp DESC")
     fun loadAllBySkill(numeracySkill: NumeracySkill): Cursor
 
+    @Query("SELECT * FROM NumeracyAssessmentEvent WHERE numeracySkill = :numeracySkill AND numberValues = :numberValues ORDER BY timestamp DESC")
+    fun loadAllByNumberValues(numeracySkill: NumeracySkill, numberValues: String): Cursor
+
     @Query("SELECT COUNT(*) FROM NumeracyAssessmentEvent")
     fun getCount(): Int
 }
