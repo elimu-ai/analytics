@@ -80,7 +80,7 @@ class EventListActivity : AppCompatActivity() {
                     ),
                     EventListAdapter.EventTypeCount(
                         getString(R.string.event_label_numeracy_assessment,
-                            roomDb.numeracyLearningEventDao().getCount())
+                            roomDb.numeracyAssessmentEventDao().getCount())
                     ),
                     EventListAdapter.EventTypeCount(
                         getString(R.string.event_label_numeracy_learning,
