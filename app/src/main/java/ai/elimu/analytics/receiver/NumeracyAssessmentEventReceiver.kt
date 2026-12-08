@@ -11,6 +11,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
 import android.text.TextUtils
+import org.json.JSONArray
 import org.json.JSONObject
 import timber.log.Timber
 import java.util.Calendar
@@ -73,7 +74,14 @@ class NumeracyAssessmentEventReceiver : BroadcastReceiver() {
 
             if (numeracySkill == NumeracySkill.ORAL_COUNTING) {
                 val additionalDataJSONObject = JSONObject(additionalData)
-                // TODO
+                if (!additionalDataJSONObject.has("number_values")) {
+                    throw IllegalArgumentException("Missing number_values")
+                }
+                val numberValuesArray: JSONArray = additionalDataJSONObject.getJSONArray("number_values")
+                val numberValues: List<Int> = (0 until numberValuesArray.length()).map { i ->
+                    numberValuesArray.getInt(i)
+                }
+                event.numberValues = numberValues
             }
 
             // Store the event in the database

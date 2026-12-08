@@ -81,6 +81,15 @@ object CursorToNumeracyAssessmentEventGsonConverter {
         Log.i(TAG, "numeracySkill: ${numeracySkill}")
         numeracyAssessmentEventGson.numeracySkill = numeracySkill
 
+        val columnNameNumberValues = bundle.getString(BundleKeys.KEY_NUMBER_VALUES)
+        val columnNumberValues: Int = cursor.getColumnIndex(columnNameNumberValues)
+        // Convert from String to List<Int> (see IntListConverter.kt)
+        val numberValuesAsString: String = cursor.getString(columnNumberValues)
+        Log.i(TAG, "numberValuesAsString: ${numberValuesAsString}")
+        val numberValues: List<Int> = numberValuesAsString.split(",").map { it.toInt() }
+        Log.i(TAG, "numberValues: ${numberValues}")
+        numeracyAssessmentEventGson.numberValues = numberValues
+
         return numeracyAssessmentEventGson
     }
 }

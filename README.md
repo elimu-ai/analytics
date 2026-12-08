@@ -28,6 +28,8 @@ An _assessment event_ is an event that involves testing of whether or not the st
   * `LiteracyAssessmentEvent` (any literacy skill)
     * `PHONEMIC_AWARENESS` requires `sound_id` in the additional data
     * `LETTER_IDENTIFICATION` requires `letter_sound_id` in the additional data
+  * `NumeracyAssessmentEvent` (any numeracy skill)
+    * `ORAL_COUNTING` requires `number_values` in the additional data
 
 ## Development 👩🏽‍💻
 
