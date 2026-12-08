@@ -116,6 +116,7 @@ class NumeracyAssessmentEventProvider : ContentProvider() {
             putString(BundleKeys.KEY_TIME_SPENT_MS, NumeracyAssessmentEvent::timeSpentMs.name)
             putString(BundleKeys.KEY_ADDITIONAL_DATA, NumeracyAssessmentEvent::additionalData.name)
             putString(BundleKeys.KEY_NUMERACY_SKILL, NumeracyAssessmentEvent::numeracySkill.name)
+            putString(BundleKeys.KEY_NUMBER_VALUES, NumeracyAssessmentEvent::numberValues.name)
         }
         return bundle
     }

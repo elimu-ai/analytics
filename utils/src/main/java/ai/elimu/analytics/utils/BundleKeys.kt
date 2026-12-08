@@ -34,6 +34,7 @@ object BundleKeys {
 
     // Numeracy AssessmentEvent/LearningEvent
     const val KEY_NUMERACY_SKILL = "numeracy_skill"
+    const val KEY_NUMBER_VALUES = "number_values"
 
     // LetterSound AssessmentEvent/LearningEvent
     @Deprecated("Will be replaced by `letterSoundLetters`")
