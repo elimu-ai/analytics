@@ -25,6 +25,7 @@ import ai.elimu.analytics.dao.StoryBookLearningEventDao;
 import ai.elimu.analytics.dao.VideoLearningEventDao;
 import ai.elimu.analytics.dao.WordAssessmentEventDao;
 import ai.elimu.analytics.dao.WordLearningEventDao;
+import ai.elimu.analytics.db.converter.IntListConverter;
 import ai.elimu.analytics.db.converter.LongCalendarConverter;
 import ai.elimu.analytics.db.converter.LongListConverter;
 import ai.elimu.analytics.db.converter.StringArrayConverter;
@@ -64,6 +65,7 @@ import timber.log.Timber;
         VideoLearningEvent.class
 })
 @TypeConverters({
+        IntListConverter.class,
         LongCalendarConverter.class,
         LongListConverter.class,
         StringArrayConverter.class,
