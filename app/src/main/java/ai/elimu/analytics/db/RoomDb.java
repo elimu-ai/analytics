@@ -25,6 +25,7 @@ import ai.elimu.analytics.dao.StoryBookLearningEventDao;
 import ai.elimu.analytics.dao.VideoLearningEventDao;
 import ai.elimu.analytics.dao.WordAssessmentEventDao;
 import ai.elimu.analytics.dao.WordLearningEventDao;
+import ai.elimu.analytics.db.converter.IntListConverter;
 import ai.elimu.analytics.db.converter.LongCalendarConverter;
 import ai.elimu.analytics.db.converter.LongListConverter;
 import ai.elimu.analytics.db.converter.StringArrayConverter;
@@ -43,7 +44,7 @@ import ai.elimu.analytics.entity.WordAssessmentEvent;
 import ai.elimu.analytics.entity.WordLearningEvent;
 import timber.log.Timber;
 
-@Database(version = 6, entities = {
+@Database(version = 7, entities = {
         LiteracyAssessmentEvent.class,
         LiteracyLearningEvent.class,
 
@@ -64,6 +65,7 @@ import timber.log.Timber;
         VideoLearningEvent.class
 })
 @TypeConverters({
+        IntListConverter.class,
         LongCalendarConverter.class,
         LongListConverter.class,
         StringArrayConverter.class,
@@ -109,7 +111,8 @@ public abstract class RoomDb extends RoomDatabase {
                                     MIGRATION_2_3,
                                     MIGRATION_3_4,
                                     MIGRATION_4_5,
-                                    MIGRATION_5_6
+                                    MIGRATION_5_6,
+                                    MIGRATION_6_7
                             )
                             .build();
                 }
@@ -173,6 +176,17 @@ public abstract class RoomDb extends RoomDatabase {
             Timber.i("migrate (" + database.getVersion() + " --> 6)");
 
             String sql = "CREATE TABLE IF NOT EXISTS `NumeracyAssessmentEvent` (`numeracySkill` TEXT NOT NULL, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)";
+            Timber.i("sql: %s", sql);
+            database.execSQL(sql);
+        }
+    };
+
+    private static final Migration MIGRATION_6_7 = new Migration(6, 7) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            Timber.i("migrate (" + database.getVersion() + " --> 7)");
+
+            String sql = "ALTER TABLE `NumeracyAssessmentEvent` ADD COLUMN `numberValues` TEXT NOT NULL DEFAULT ''";
             Timber.i("sql: %s", sql);
             database.execSQL(sql);
         }

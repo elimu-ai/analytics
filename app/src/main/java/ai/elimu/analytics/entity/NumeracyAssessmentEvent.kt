@@ -9,4 +9,6 @@ import androidx.room.Entity
 @Entity
 class NumeracyAssessmentEvent : AssessmentEvent() {
     lateinit var numeracySkill: NumeracySkill
+
+    lateinit var numberValues: List<Int>
 }

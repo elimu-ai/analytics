@@ -20,12 +20,14 @@ class NumeracyAssessmentEventProvider : ContentProvider() {
         private const val TABLE = "events"
         private const val CODE_EVENTS = 1
         private const val CODE_SKILL = 2
+        private const val CODE_EVENTS_BY_NUMBER_VALUES = 3
 
         private val MATCHER = UriMatcher(UriMatcher.NO_MATCH)
 
         init {
             MATCHER.addURI(AUTHORITY, TABLE, CODE_EVENTS)
             MATCHER.addURI(AUTHORITY, "${TABLE}/*", CODE_SKILL) // E.g. "/ORAL_COUNTING"
+            MATCHER.addURI(AUTHORITY, "${TABLE}/*/*", CODE_EVENTS_BY_NUMBER_VALUES) // E.g. "/ORAL_COUNTING/1,2,3"
         }
     }
 
@@ -72,6 +74,24 @@ class NumeracyAssessmentEventProvider : ContentProvider() {
             val roomDb = RoomDb.getDatabase(context)
             val numeracyAssessmentEventDao = roomDb.numeracyAssessmentEventDao()
             val cursor = numeracyAssessmentEventDao.loadAllBySkill(numeracySkill)
+            Timber.i("cursor: ${cursor}")
+            cursor.setNotificationUri(context.contentResolver, uri)
+            cursor.extras = prepareBundle()
+            return cursor
+        } else if (code == CODE_EVENTS_BY_NUMBER_VALUES) {
+            val pathSegments = uri.pathSegments
+            Timber.i("pathSegments: ${pathSegments}")
+
+            // Segment 1: NumeracySkill (e.g., "ORAL_COUNTING")
+            val numeracySkill = NumeracySkill.valueOf(pathSegments[1])
+
+            // Segment 2: Number values (e.g., "1,2,3")
+            val numberValuesAsString = pathSegments[2]
+
+            // Get the Room Cursor
+            val roomDb = RoomDb.getDatabase(context)
+            val numeracyAssessmentEventDao = roomDb.numeracyAssessmentEventDao()
+            val cursor = numeracyAssessmentEventDao.loadAllByNumberValues(numeracySkill, numberValuesAsString)
             Timber.i("cursor: ${cursor}")
             cursor.setNotificationUri(context.contentResolver, uri)
             cursor.extras = prepareBundle()
