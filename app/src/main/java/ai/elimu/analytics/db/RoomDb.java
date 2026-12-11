@@ -44,7 +44,7 @@ import ai.elimu.analytics.entity.WordAssessmentEvent;
 import ai.elimu.analytics.entity.WordLearningEvent;
 import timber.log.Timber;
 
-@Database(version = 7, entities = {
+@Database(version = 8, entities = {
         LiteracyAssessmentEvent.class,
         LiteracyLearningEvent.class,
 
@@ -112,7 +112,8 @@ public abstract class RoomDb extends RoomDatabase {
                                     MIGRATION_3_4,
                                     MIGRATION_4_5,
                                     MIGRATION_5_6,
-                                    MIGRATION_6_7
+                                    MIGRATION_6_7,
+                                    MIGRATION_7_8
                             )
                             .build();
                 }
@@ -191,4 +192,51 @@ public abstract class RoomDb extends RoomDatabase {
             database.execSQL(sql);
         }
     };
+
+    private static final Migration MIGRATION_7_8 = new Migration(7, 8) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            Timber.i("migrate (" + database.getVersion() + " --> 8)");
+
+            // Make researchExperiment and experimentGroup required for all assessment events
+            requireExperimentColumns(database, "LiteracyAssessmentEvent",
+                    "`literacySkill` TEXT NOT NULL, `contentIds` TEXT, `contentType` TEXT",
+                    "`literacySkill`, `contentIds`, `contentType`");
+            requireExperimentColumns(database, "NumeracyAssessmentEvent",
+                    "`numeracySkill` TEXT NOT NULL, `numberValues` TEXT NOT NULL",
+                    "`numeracySkill`, `numberValues`");
+            requireExperimentColumns(database, "LetterSoundAssessmentEvent",
+                    "`letterSoundLetters` TEXT NOT NULL, `letterSoundSounds` TEXT NOT NULL, `letterSoundId` INTEGER",
+                    "`letterSoundLetters`, `letterSoundSounds`, `letterSoundId`");
+            requireExperimentColumns(database, "WordAssessmentEvent",
+                    "`wordText` TEXT NOT NULL, `wordId` INTEGER",
+                    "`wordText`, `wordId`");
+            requireExperimentColumns(database, "NumberAssessmentEvent",
+                    "`numberValue` INTEGER NOT NULL, `numberSymbol` TEXT, `numberId` INTEGER",
+                    "`numberValue`, `numberSymbol`, `numberId`");
+        }
+    };
+
+    /**
+     * SQLite cannot add a NOT NULL constraint to an existing column, so the table has to be
+     * re-created. Rows lacking the experiment data are not copied.
+     */
+    private static void requireExperimentColumns(
+            SupportSQLiteDatabase database,
+            String table,
+            String specificColumnDefinitions,
+            String specificColumnNames
+    ) {
+        String columnNames = specificColumnNames + ", `androidId`, `packageName`, `timestamp`, `masteryScore`, `timeSpentMs`, `additionalData`, `researchExperiment`, `experimentGroup`, `id`";
+        String[] statements = {
+                "CREATE TABLE `" + table + "_new` (" + specificColumnDefinitions + ", `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT NOT NULL, `experimentGroup` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
+                "INSERT INTO `" + table + "_new` (" + columnNames + ") SELECT " + columnNames + " FROM `" + table + "` WHERE `researchExperiment` IS NOT NULL AND `experimentGroup` IS NOT NULL",
+                "DROP TABLE `" + table + "`",
+                "ALTER TABLE `" + table + "_new` RENAME TO `" + table + "`"
+        };
+        for (String sql : statements) {
+            Timber.i("sql: %s", sql);
+            database.execSQL(sql);
+        }
+    }
 }
