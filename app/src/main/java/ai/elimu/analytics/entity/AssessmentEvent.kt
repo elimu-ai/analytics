@@ -37,7 +37,7 @@ abstract class AssessmentEvent : BaseEntity() {
      */
     var additionalData: String? = null
 
-    var researchExperiment: ResearchExperiment? = null
+    lateinit var researchExperiment: ResearchExperiment
 
-    var experimentGroup: ExperimentGroup? = null
+    lateinit var experimentGroup: ExperimentGroup
 }
