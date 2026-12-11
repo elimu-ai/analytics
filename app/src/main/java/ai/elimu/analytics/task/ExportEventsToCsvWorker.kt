@@ -109,8 +109,8 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 event.masteryScore,
                 event.timeSpentMs,
                 event.additionalData,
-                event.researchExperiment?.ordinal,
-                event.experimentGroup?.ordinal,
+                event.researchExperiment.ordinal,
+                event.experimentGroup.ordinal,
                 event.literacySkill.ordinal
             )
             csvPrinter?.flush()
@@ -231,8 +231,8 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 event.masteryScore,
                 event.timeSpentMs,
                 event.additionalData,
-                event.researchExperiment?.ordinal,
-                event.experimentGroup?.ordinal,
+                event.researchExperiment.ordinal,
+                event.experimentGroup.ordinal,
                 event.numeracySkill.ordinal
             )
             csvPrinter?.flush()
@@ -418,8 +418,8 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 event.masteryScore,
                 event.timeSpentMs,
                 event.additionalData,
-                event.researchExperiment?.ordinal,
-                event.experimentGroup?.ordinal,
+                event.researchExperiment.ordinal,
+                event.experimentGroup.ordinal,
                 event.letterSoundLetters,
                 event.letterSoundSounds,
                 event.letterSoundId
@@ -546,8 +546,8 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 event.masteryScore,
                 event.timeSpentMs,
                 event.additionalData,
-                event.researchExperiment?.ordinal,
-                event.experimentGroup?.ordinal,
+                event.researchExperiment.ordinal,
+                event.experimentGroup.ordinal,
                 event.wordText,
                 event.wordId
             )
@@ -676,8 +676,8 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 event.masteryScore,
                 event.timeSpentMs,
                 event.additionalData,
-                event.researchExperiment?.ordinal,
-                event.experimentGroup?.ordinal,
+                event.researchExperiment.ordinal,
+                event.experimentGroup.ordinal,
                 event.numberValue,
                 event.numberSymbol,
                 event.numberId
