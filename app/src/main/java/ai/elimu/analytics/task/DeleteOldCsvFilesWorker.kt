@@ -19,7 +19,6 @@ class DeleteOldCsvFilesWorker(context: Context, workerParams: WorkerParameters) 
         private const val DIR_NUMERACY_ASSESSMENT_EVENTS = "numeracy-assessment-events"
         private const val DIR_NUMERACY_LEARNING_EVENTS = "numeracy-learning-events"
         private const val DIR_LETTER_SOUND_LEARNING_EVENTS = "letter-sound-learning-events"
-        private const val DIR_WORD_ASSESSMENT_EVENTS = "word-assessment-events"
         private const val DIR_WORD_LEARNING_EVENTS = "word-learning-events"
         private const val DIR_NUMBER_LEARNING_EVENTS = "number-learning-events"
         private const val DIR_STORYBOOK_LEARNING_EVENTS = "storybook-learning-events"
@@ -35,7 +34,6 @@ class DeleteOldCsvFilesWorker(context: Context, workerParams: WorkerParameters) 
             DIR_NUMERACY_ASSESSMENT_EVENTS,
             DIR_NUMERACY_LEARNING_EVENTS,
             DIR_LETTER_SOUND_LEARNING_EVENTS,
-            DIR_WORD_ASSESSMENT_EVENTS,
             DIR_WORD_LEARNING_EVENTS,
             DIR_NUMBER_LEARNING_EVENTS,
             DIR_STORYBOOK_LEARNING_EVENTS,

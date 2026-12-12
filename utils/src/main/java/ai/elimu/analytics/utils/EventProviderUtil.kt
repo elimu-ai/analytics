@@ -4,7 +4,6 @@ import ai.elimu.analytics.utils.converter.CursorToLiteracyAssessmentEventGsonCon
 import ai.elimu.analytics.utils.converter.CursorToNumberLearningEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToNumeracyAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToVideoLearningEventGsonConverter
-import ai.elimu.analytics.utils.converter.CursorToWordAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToWordLearningEventGsonConverter
 import ai.elimu.model.v2.enums.analytics.ContentType
 import ai.elimu.model.v2.enums.content.LiteracySkill
@@ -13,9 +12,7 @@ import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.NumberLearningEventGson
 import ai.elimu.model.v2.gson.analytics.NumeracyAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.VideoLearningEventGson
-import ai.elimu.model.v2.gson.analytics.WordAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.WordLearningEventGson
-import ai.elimu.model.v2.gson.content.WordGson
 import android.content.Context
 import android.util.Log
 import android.widget.Toast
@@ -226,130 +223,6 @@ object EventProviderUtil {
         Log.i(TAG, "wordIdsSet.size(): " + wordIdsSet.size)
 
         return wordIdsSet
-    }
-
-    @Deprecated("Replaced by getLiteracyAssessmentEventGsons")
-    fun getWordAssessmentEventGsons(context: Context, analyticsApplicationId: String): List<WordAssessmentEventGson> {
-        Log.i(TAG, "getWordAssessmentEventGsons")
-
-        val wordAssessmentEventGsons: MutableList<WordAssessmentEventGson> = ArrayList()
-
-        val wordAssessmentEventsUri =
-            "content://$analyticsApplicationId.provider.word_assessment_event_provider/events".toUri()
-        Log.i(
-            TAG,
-            "wordAssessmentEventsUri: $wordAssessmentEventsUri"
-        )
-        val wordAssessmentEventsCursor =
-            context.contentResolver.query(wordAssessmentEventsUri, null, null, null, null)
-        Log.i(
-            TAG,
-            "wordAssessmentEventsCursor: $wordAssessmentEventsCursor"
-        )
-        if (wordAssessmentEventsCursor == null) {
-            Log.e(TAG, "wordAssessmentEventsCursor == null")
-            Toast.makeText(context, "wordAssessmentEventsCursor == null", Toast.LENGTH_LONG).show()
-        } else {
-            Log.i(
-                TAG,
-                "wordAssessmentEventsCursor.getCount(): " + wordAssessmentEventsCursor.count
-            )
-            if (wordAssessmentEventsCursor.count == 0) {
-                Log.e(
-                    TAG,
-                    "wordAssessmentEventsCursor.getCount() == 0"
-                )
-            } else {
-                var isLast = false
-                while (!isLast) {
-                    wordAssessmentEventsCursor.moveToNext()
-
-                    // Convert from Room to Gson
-                    val wordAssessmentEventGson =
-                        CursorToWordAssessmentEventGsonConverter.getWordAssessmentEventGson(
-                            wordAssessmentEventsCursor
-                        )
-
-                    wordAssessmentEventGsons.add(wordAssessmentEventGson)
-
-                    isLast = wordAssessmentEventsCursor.isLast
-                }
-
-                wordAssessmentEventsCursor.close()
-                Log.i(
-                    TAG,
-                    "wordAssessmentEventsCursor.isClosed(): " + wordAssessmentEventsCursor.isClosed
-                )
-            }
-        }
-        Log.i(
-            TAG,
-            "wordAssessmentEventGsons.size(): " + wordAssessmentEventGsons.size
-        )
-
-        return wordAssessmentEventGsons
-    }
-
-    @Deprecated("Replaced by getLiteracyAssessmentEventGsons")
-    fun getWordAssessmentEventGsonsByWord(wordGson: WordGson, context: Context, analyticsApplicationId: String): List<WordAssessmentEventGson> {
-        Log.i(TAG, "getWordAssessmentEventGsonsByWord")
-
-        val wordAssessmentEventGsons: MutableList<WordAssessmentEventGson> = ArrayList()
-
-        val wordAssessmentEventsUri =
-            ("content://" + analyticsApplicationId + ".provider.word_assessment_event_provider/events/by-word-id/" + wordGson.id).toUri()
-        Log.i(
-            TAG,
-            "wordAssessmentEventsUri: $wordAssessmentEventsUri"
-        )
-        val wordAssessmentEventsCursor =
-            context.contentResolver.query(wordAssessmentEventsUri, null, null, null, null)
-        Log.i(
-            TAG,
-            "wordAssessmentEventsCursor: $wordAssessmentEventsCursor"
-        )
-        if (wordAssessmentEventsCursor == null) {
-            Log.e(TAG, "wordAssessmentEventsCursor == null")
-            Toast.makeText(context, "wordAssessmentEventsCursor == null", Toast.LENGTH_LONG).show()
-        } else {
-            Log.i(
-                TAG,
-                "wordAssessmentEventsCursor.getCount(): " + wordAssessmentEventsCursor.count
-            )
-            if (wordAssessmentEventsCursor.count == 0) {
-                Log.e(
-                    TAG,
-                    "wordAssessmentEventsCursor.getCount() == 0"
-                )
-            } else {
-                var isLast = false
-                while (!isLast) {
-                    wordAssessmentEventsCursor.moveToNext()
-
-                    // Convert from Room to Gson
-                    val wordAssessmentEventGson =
-                        CursorToWordAssessmentEventGsonConverter.getWordAssessmentEventGson(
-                            wordAssessmentEventsCursor
-                        )
-
-                    wordAssessmentEventGsons.add(wordAssessmentEventGson)
-
-                    isLast = wordAssessmentEventsCursor.isLast
-                }
-
-                wordAssessmentEventsCursor.close()
-                Log.i(
-                    TAG,
-                    "wordAssessmentEventsCursor.isClosed(): " + wordAssessmentEventsCursor.isClosed
-                )
-            }
-        }
-        Log.i(
-            TAG,
-            "wordAssessmentEventGsons.size(): " + wordAssessmentEventGsons.size
-        )
-
-        return wordAssessmentEventGsons
     }
 
     fun getVideoLearningEventGSONs(context: Context, analyticsApplicationId: String): List<VideoLearningEventGson> {

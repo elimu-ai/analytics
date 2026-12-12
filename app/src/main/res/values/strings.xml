@@ -10,7 +10,6 @@
     <string name="event_label_numeracy_assessment">🔢 Numeracy assessment events: %d</string>
     <string name="event_label_numeracy_learning">🔢 Numeracy learning events: %d</string>
     <string name="event_label_letter_sound_learning">🎼 Letter-sound learning events: %d</string>
-    <string name="event_label_word_assessment">🔤 Word assessment events: %d</string>
     <string name="event_label_word_learning">🔤 Word learning events: %d</string>
     <string name="event_label_number_learning">🔢 Number learning events: %d</string>
     <string name="event_label_storybook_learning">📚 Storybook learning events: %d</string>

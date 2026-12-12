@@ -3,7 +3,6 @@ package ai.elimu.analytics.utils
 import ai.elimu.analytics.utils.receiver.ErrorResultReceiver
 import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.enums.content.NumeracySkill
-import ai.elimu.model.v2.gson.content.WordGson
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -87,47 +86,6 @@ object AssessmentEventUtil {
                 broadcastIntent.putExtra(BundleKeys.KEY_ADDITIONAL_DATA, additionalData.toString())
             }
             broadcastIntent.putExtra(BundleKeys.KEY_NUMERACY_SKILL, numeracySkill.name)
-
-            context.sendOrderedBroadcast(broadcastIntent, null, ErrorResultReceiver(), null, Activity.RESULT_OK, null, null)
-        } catch (e: Exception) {
-            Log.e(this::class.simpleName, "Error during Intent preparation", e)
-            Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    /**
-     * @param wordGson The word that the student is being assessed for.
-     * @param masteryScore A value in the range [0.0, 1.0].
-     * @param timeSpentMs The number of milliseconds passed between the student opening the assessment task and submitting a response. E.g. `15000`.
-     * @param additionalData Any additional data related to the learning event, e.g. `{'is_word_pressed':true}`
-     * @param context Needed to fetch the `packageName` of the application where the event occurred.
-     * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
-     */
-    @Deprecated("Replaced by reportLiteracyAssessmentEvent")
-    fun reportWordAssessmentEvent(
-        wordGson: WordGson,
-        masteryScore: Float,
-        timeSpentMs: Long,
-        additionalData: JSONObject? = null,
-        context: Context,
-        analyticsApplicationId: String
-    ) {
-        Log.i(this::class.simpleName, "reportWordAssessmentEvent")
-
-        try {
-            val broadcastIntent = Intent()
-            broadcastIntent.setPackage(analyticsApplicationId)
-            broadcastIntent.setAction("ai.elimu.intent.action.WORD_ASSESSMENT_EVENT")
-            broadcastIntent.putExtra(BundleKeys.KEY_PACKAGE_NAME, context.packageName)
-            broadcastIntent.putExtra(BundleKeys.KEY_MASTERY_SCORE, masteryScore)
-            broadcastIntent.putExtra(BundleKeys.KEY_TIME_SPENT_MS, timeSpentMs)
-            additionalData?.let {
-                broadcastIntent.putExtra(BundleKeys.KEY_ADDITIONAL_DATA, additionalData.toString())
-            }
-            broadcastIntent.putExtra(BundleKeys.KEY_WORD_TEXT, wordGson.text)
-            wordGson.id?.let {
-                broadcastIntent.putExtra(BundleKeys.KEY_WORD_ID, wordGson.id)
-            }
 
             context.sendOrderedBroadcast(broadcastIntent, null, ErrorResultReceiver(), null, Activity.RESULT_OK, null, null)
         } catch (e: Exception) {
