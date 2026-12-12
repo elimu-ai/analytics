@@ -146,6 +146,17 @@ jobs:
     outputs:
       apkFileUrl: ${{ steps.prepare_apk_file_url.outputs.apk_file_url }}
 
+  trigger_jitpack:
+    needs: [create_git_tag, release_apk]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger JitPack build
+        env:
+          TAG: ${{ needs.create_git_tag.outputs.tagName }}
+        run: |
+          curl --fail --show-error --silent --retry 5 --retry-all-errors \
+            "https://jitpack.io/ai/elimu/analytics/${TAG}/build.log"
+
   notify_webapp_api:
     needs: [ create_git_tag, release_apk ]
     strategy:
