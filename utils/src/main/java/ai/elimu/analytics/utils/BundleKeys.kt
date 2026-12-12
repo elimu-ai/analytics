@@ -17,7 +17,7 @@ object BundleKeys {
     // BaseEntity
     const val KEY_ID = "id"
 
-    // LearningEvent/AssessmentEvent
+    // AssessmentEvent/LearningEvent
     const val KEY_ANDROID_ID = "android_id"
     const val KEY_PACKAGE_NAME = "package_name"
     const val KEY_TIMESTAMP = "timestamp"
