@@ -91,10 +91,6 @@ class EventListActivity : AppCompatActivity() {
                             roomDb.letterSoundLearningEventDao().getCount())
                     ),
                     EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_word_assessment,
-                            roomDb.wordAssessmentEventDao().getCount())
-                    ),
-                    EventListAdapter.EventTypeCount(
                         getString(R.string.event_label_word_learning,
                             roomDb.wordLearningEventDao().getCount())
                     ),
