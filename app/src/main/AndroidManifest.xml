@@ -88,13 +88,6 @@
                 <action android:name="ai.elimu.intent.action.NUMBER_LEARNING_EVENT" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".receiver.NumberAssessmentEventReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="ai.elimu.intent.action.NUMBER_ASSESSMENT_EVENT" />
-            </intent-filter>
-        </receiver>
         <receiver android:name=".receiver.StoryBookLearningEventReceiver"
             android:enabled="true"
             android:exported="true">
@@ -133,11 +126,6 @@
         <provider
             android:name=".provider.WordLearningEventProvider"
             android:authorities="${applicationId}.provider.word_learning_event_provider"
-            android:enabled="true"
-            android:exported="true" />
-        <provider
-            android:name=".provider.NumberAssessmentEventProvider"
-            android:authorities="${applicationId}.provider.number_assessment_event_provider"
             android:enabled="true"
             android:exported="true" />
         <provider
