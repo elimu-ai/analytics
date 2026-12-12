@@ -1,6 +1,5 @@
 package ai.elimu.analytics.utils
 
-import ai.elimu.analytics.utils.converter.CursorToLetterSoundAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToLiteracyAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToNumberAssessmentEventGsonConverter
 import ai.elimu.analytics.utils.converter.CursorToNumberLearningEventGsonConverter
@@ -11,7 +10,6 @@ import ai.elimu.analytics.utils.converter.CursorToWordLearningEventGsonConverter
 import ai.elimu.model.v2.enums.analytics.ContentType
 import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.enums.content.NumeracySkill
-import ai.elimu.model.v2.gson.analytics.LetterSoundAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.NumberAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.NumberLearningEventGson
@@ -19,7 +17,6 @@ import ai.elimu.model.v2.gson.analytics.NumeracyAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.VideoLearningEventGson
 import ai.elimu.model.v2.gson.analytics.WordAssessmentEventGson
 import ai.elimu.model.v2.gson.analytics.WordLearningEventGson
-import ai.elimu.model.v2.gson.content.LetterSoundGson
 import ai.elimu.model.v2.gson.content.WordGson
 import android.content.Context
 import android.util.Log
@@ -112,84 +109,6 @@ object EventProviderUtil {
         Log.i(TAG, "assessmentEventGsons.size: " + assessmentEventGsons.size)
 
         return assessmentEventGsons
-    }
-
-    @Deprecated("Replaced by getLiteracyAssessmentEventGsons")
-    fun getLetterSoundAssessmentEventGsons(context: Context, analyticsApplicationId: String): List<LetterSoundAssessmentEventGson> {
-        Log.i(TAG, "getLetterSoundAssessmentEventGsons")
-
-        val letterSoundAssessmentEventGsons: MutableList<LetterSoundAssessmentEventGson> = ArrayList()
-
-        val letterSoundAssessmentEventsUri = "content://${analyticsApplicationId}.provider.letter_sound_assessment_event_provider/events".toUri()
-        Log.i(TAG, "letterSoundAssessmentEventsUri: ${letterSoundAssessmentEventsUri}")
-        val letterSoundAssessmentEventsCursor = context.contentResolver.query(letterSoundAssessmentEventsUri, null, null, null, null)
-        Log.i(TAG, "letterSoundAssessmentEventsCursor: ${letterSoundAssessmentEventsCursor}")
-        if (letterSoundAssessmentEventsCursor == null) {
-            Log.e(TAG, "letterSoundAssessmentEventsCursor == null")
-            Toast.makeText(context, "letterSoundAssessmentEventsCursor == null", Toast.LENGTH_LONG).show()
-        } else {
-            Log.i(TAG, "letterSoundAssessmentEventsCursor.count: " + letterSoundAssessmentEventsCursor.count)
-            if (letterSoundAssessmentEventsCursor.count == 0) {
-                Log.e(TAG, "letterSoundAssessmentEventsCursor.count == 0")
-            } else {
-                var isLast: Boolean = false
-                while (!isLast) {
-                    letterSoundAssessmentEventsCursor.moveToNext()
-
-                    // Convert from Room to Gson
-                    val letterSoundAssessmentEventGson = CursorToLetterSoundAssessmentEventGsonConverter.getLetterSoundAssessmentEventGson(letterSoundAssessmentEventsCursor)
-
-                    letterSoundAssessmentEventGsons.add(letterSoundAssessmentEventGson)
-
-                    isLast = letterSoundAssessmentEventsCursor.isLast
-                }
-
-                letterSoundAssessmentEventsCursor.close()
-                Log.i(TAG, "letterSoundAssessmentEventsCursor.isClosed: " + letterSoundAssessmentEventsCursor.isClosed)
-            }
-        }
-        Log.i(TAG, "letterSoundAssessmentEventGsons.size: " + letterSoundAssessmentEventGsons.size)
-
-        return letterSoundAssessmentEventGsons
-    }
-
-    @Deprecated("Replaced by getLiteracyAssessmentEventGsons")
-    fun getLetterSoundAssessmentEventGsonsByLetterSound(letterSoundGson: LetterSoundGson, context: Context, analyticsApplicationId: String): List<LetterSoundAssessmentEventGson> {
-        Log.i(TAG, "getLetterSoundAssessmentEventGsonsByLetterSound")
-
-        val letterSoundAssessmentEventGsons: MutableList<LetterSoundAssessmentEventGson> = ArrayList()
-
-        val letterSoundAssessmentEventsUri = ("content://${analyticsApplicationId}.provider.letter_sound_assessment_event_provider/events/by-letter-sound-id/" + letterSoundGson.id).toUri()
-        Log.i(TAG, "letterSoundAssessmentEventsUri: ${letterSoundAssessmentEventsUri}")
-        val letterSoundAssessmentEventsCursor = context.contentResolver.query(letterSoundAssessmentEventsUri, null, null, null, null)
-        Log.i(TAG, "letterSoundAssessmentEventsCursor: ${letterSoundAssessmentEventsCursor}")
-        if (letterSoundAssessmentEventsCursor == null) {
-            Log.e(TAG, "letterSoundAssessmentEventsCursor == null")
-            Toast.makeText(context, "letterSoundAssessmentEventsCursor == null", Toast.LENGTH_LONG).show()
-        } else {
-            Log.i(TAG, "letterSoundAssessmentEventsCursor.count: " + letterSoundAssessmentEventsCursor.count)
-            if (letterSoundAssessmentEventsCursor.count == 0) {
-                Log.e(TAG, "letterSoundAssessmentEventsCursor.count == 0")
-            } else {
-                var isLast: Boolean = false
-                while (!isLast) {
-                    letterSoundAssessmentEventsCursor.moveToNext()
-
-                    // Convert from Room to Gson
-                    val letterSoundAssessmentEventGson = CursorToLetterSoundAssessmentEventGsonConverter.getLetterSoundAssessmentEventGson(letterSoundAssessmentEventsCursor)
-
-                    letterSoundAssessmentEventGsons.add(letterSoundAssessmentEventGson)
-
-                    isLast = letterSoundAssessmentEventsCursor.isLast
-                }
-
-                letterSoundAssessmentEventsCursor.close()
-                Log.i(TAG, "letterSoundAssessmentEventsCursor.isClosed: " + letterSoundAssessmentEventsCursor.isClosed)
-            }
-        }
-        Log.i(TAG, "letterSoundAssessmentEventGsons.size: " + letterSoundAssessmentEventGsons.size)
-
-        return letterSoundAssessmentEventGsons
     }
 
     fun getWordLearningEventGsons(context: Context, analyticsApplicationId: String): List<WordLearningEventGson> {
