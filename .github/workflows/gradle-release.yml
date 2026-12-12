@@ -82,6 +82,17 @@ jobs:
     outputs:
       tagName: ${{ steps.get_version_name.outputs.version_name }}
 
+  trigger_jitpack:
+    needs: [create_git_tag]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger JitPack build
+        env:
+          TAG: ${{ needs.create_git_tag.outputs.tagName }}
+        run: |
+          curl --fail --show-error --silent --retry 5 --retry-all-errors \
+            "https://jitpack.io/ai/elimu/analytics/${TAG}/build.log"
+
   release_apk:
     needs: create_git_tag
     runs-on: ubuntu-latest
@@ -145,17 +156,6 @@ jobs:
           echo "apk_file_url=$APK_FILE_URL" >> $GITHUB_OUTPUT
     outputs:
       apkFileUrl: ${{ steps.prepare_apk_file_url.outputs.apk_file_url }}
-
-  trigger_jitpack:
-    needs: [create_git_tag, release_apk]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger JitPack build
-        env:
-          TAG: ${{ needs.create_git_tag.outputs.tagName }}
-        run: |
-          curl --fail --show-error --silent --retry 5 --retry-all-errors \
-            "https://jitpack.io/ai/elimu/analytics/${TAG}/build.log"
 
   notify_webapp_api:
     needs: [ create_git_tag, release_apk ]
