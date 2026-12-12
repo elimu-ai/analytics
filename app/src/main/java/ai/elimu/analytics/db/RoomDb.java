@@ -13,7 +13,6 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import ai.elimu.analytics.dao.LetterSoundAssessmentEventDao;
 import ai.elimu.analytics.dao.LetterSoundLearningEventDao;
 import ai.elimu.analytics.dao.LiteracyAssessmentEventDao;
 import ai.elimu.analytics.dao.LiteracyLearningEventDao;
@@ -30,7 +29,6 @@ import ai.elimu.analytics.db.converter.LongCalendarConverter;
 import ai.elimu.analytics.db.converter.LongListConverter;
 import ai.elimu.analytics.db.converter.StringArrayConverter;
 import ai.elimu.analytics.db.converter.StringListConverter;
-import ai.elimu.analytics.entity.LetterSoundAssessmentEvent;
 import ai.elimu.analytics.entity.LetterSoundLearningEvent;
 import ai.elimu.analytics.entity.LiteracyAssessmentEvent;
 import ai.elimu.analytics.entity.LiteracyLearningEvent;
@@ -44,14 +42,13 @@ import ai.elimu.analytics.entity.WordAssessmentEvent;
 import ai.elimu.analytics.entity.WordLearningEvent;
 import timber.log.Timber;
 
-@Database(version = 8, entities = {
+@Database(version = 9, entities = {
         LiteracyAssessmentEvent.class,
         LiteracyLearningEvent.class,
 
         NumeracyAssessmentEvent.class,
         NumeracyLearningEvent.class,
 
-        LetterSoundAssessmentEvent.class,
         LetterSoundLearningEvent.class,
 
         WordAssessmentEvent.class,
@@ -78,7 +75,6 @@ public abstract class RoomDb extends RoomDatabase {
     public abstract NumeracyAssessmentEventDao numeracyAssessmentEventDao();
     public abstract NumeracyLearningEventDao numeracyLearningEventDao();
 
-    public abstract LetterSoundAssessmentEventDao letterSoundAssessmentEventDao();
     public abstract LetterSoundLearningEventDao letterSoundLearningEventDao();
 
     public abstract WordAssessmentEventDao wordAssessmentEventDao();
@@ -113,7 +109,8 @@ public abstract class RoomDb extends RoomDatabase {
                                     MIGRATION_4_5,
                                     MIGRATION_5_6,
                                     MIGRATION_6_7,
-                                    MIGRATION_7_8
+                                    MIGRATION_7_8,
+                                    MIGRATION_8_9
                             )
                             .build();
                 }
@@ -214,6 +211,17 @@ public abstract class RoomDb extends RoomDatabase {
             requireExperimentColumns(database, "NumberAssessmentEvent",
                     "`numberValue` INTEGER NOT NULL, `numberSymbol` TEXT, `numberId` INTEGER",
                     "`numberValue`, `numberSymbol`, `numberId`");
+        }
+    };
+
+    private static final Migration MIGRATION_8_9 = new Migration(8, 9) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            Timber.i("migrate (" + database.getVersion() + " --> 9)");
+
+            String sql = "DROP TABLE IF EXISTS `LetterSoundAssessmentEvent`";
+            Timber.i("sql: %s", sql);
+            database.execSQL(sql);
         }
     };
 

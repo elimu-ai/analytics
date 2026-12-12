@@ -37,12 +37,6 @@ object BundleKeys {
     const val KEY_NUMBER_VALUES = "number_values"
 
     // LetterSound AssessmentEvent/LearningEvent
-    @Deprecated("Will be replaced by `letterSoundLetters`")
-    const val KEY_LETTER_SOUND_LETTER_TEXTS = "letter_sound_letter_texts"
-
-    @Deprecated("Will be replaced by `letterSoundSounds`")
-    const val KEY_LETTER_SOUND_SOUND_VALUES_IPA = "letter_sound_sound_values_ipa"
-
     const val KEY_LETTER_SOUND_LETTERS = "letter_sound_letters"
     const val KEY_LETTER_SOUND_SOUNDS = "letter_sound_sounds"
     const val KEY_LETTER_SOUND_ID = "letter_sound_id"

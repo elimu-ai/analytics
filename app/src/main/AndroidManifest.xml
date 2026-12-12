@@ -67,13 +67,6 @@
                 <action android:name="ai.elimu.intent.action.LETTER_SOUND_LEARNING_EVENT" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".receiver.LetterSoundAssessmentEventReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="ai.elimu.intent.action.LETTER_SOUND_ASSESSMENT_EVENT" />
-            </intent-filter>
-        </receiver>
         <receiver android:name=".receiver.WordLearningEventReceiver"
             android:enabled="true"
             android:exported="true">
@@ -125,11 +118,6 @@
         <provider
             android:name=".provider.NumeracyAssessmentEventProvider"
             android:authorities="${applicationId}.provider.numeracy_assessment_event_provider"
-            android:enabled="true"
-            android:exported="true" />
-        <provider
-            android:name=".provider.LetterSoundAssessmentEventProvider"
-            android:authorities="${applicationId}.provider.letter_sound_assessment_event_provider"
             android:enabled="true"
             android:exported="true" />
         <provider
