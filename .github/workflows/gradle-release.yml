@@ -90,8 +90,9 @@ jobs:
         env:
           TAG: ${{ needs.create_git_tag.outputs.tagName }}
         run: |
-          curl --fail --show-error --silent --retry 5 --retry-all-errors \
-            "https://jitpack.io/ai/elimu/analytics/${TAG}/build.log"
+          echo "TAG=$TAG"
+          sleep 30
+          curl -s -m 60 -f "https://jitpack.io/ai/elimu/analytics/${TAG}/analytics-${TAG}.pom"
 
   release_apk:
     needs: create_git_tag
