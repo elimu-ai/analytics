@@ -94,7 +94,7 @@ jobs:
           echo "wait 30 seconds..."
           sleep 30
           echo "Requesting URL https://jitpack.io/ai/elimu/analytics/${TAG}/analytics-${TAG}.pom"
-          curl -s -m 60 -f "https://jitpack.io/ai/elimu/analytics/${TAG}/analytics-${TAG}.pom"
+          curl -s -m 120 -f "https://jitpack.io/ai/elimu/analytics/${TAG}/analytics-${TAG}.pom"
 
   release_apk:
     needs: create_git_tag
