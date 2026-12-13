@@ -67,13 +67,6 @@
                 <action android:name="ai.elimu.intent.action.WORD_LEARNING_EVENT" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".receiver.StoryBookLearningEventReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="ai.elimu.intent.action.STORYBOOK_LEARNING_EVENT" />
-            </intent-filter>
-        </receiver>
         <receiver android:name=".receiver.VideoLearningEventReceiver"
             android:enabled="true"
             android:exported="true">

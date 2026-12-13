@@ -22,7 +22,6 @@ class DeleteOldCsvFilesWorker(context: Context, workerParams: WorkerParameters) 
             "numeracy-assessment-events",
             "numeracy-learning-events",
             "word-learning-events",
-            "storybook-learning-events",
             "video-learning-events"
         )
         val filesDir = applicationContext.filesDir
