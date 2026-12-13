@@ -46,8 +46,6 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
         exportNumeracyAssessmentEvents()
         exportNumeracyLearningEvents()
 
-        exportLetterSoundLearningEvents()
-
         exportWordLearningEvents()
 
         exportNumberLearningEvents();
@@ -303,70 +301,7 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
         Timber.i("exportNumeracyLearningEvents complete!")
     }
 
-    private fun exportLetterSoundLearningEvents() {
-        Timber.i("exportLetterSoundLearningEvents")
 
-        // Read all the events from the database
-        val roomDb = RoomDb.getDatabase(applicationContext)
-        val letterSoundLearningEventDao = roomDb.letterSoundLearningEventDao()
-        val events = letterSoundLearningEventDao.loadAllOrderedByTimestampAsc()
-        Timber.i("events.size: ${events.size}")
-
-        // Generate one CSV file per day of events, e.g:
-        //   lang-THA/letter-sound-learning-events/5b7c682a12ecbe2e_4001000_letter-sound-learning-events_2025-07-27.csv
-        //   lang-THA/letter-sound-learning-events/5b7c682a12ecbe2e_4001000_letter-sound-learning-events_2025-07-27.csv
-        var stringWriter: StringWriter? = null
-        var csvPrinter: CSVPrinter? = null
-        var dateOfPreviousEvent: String? = null
-        for (event in events) {
-            // Get the event's date in ISO format, e.g. "2025-07-27"
-            val date: String = eventDateFormat.format(event.timestamp.time)
-
-            // Prepare the CSV file path
-            val languageDir = File(applicationContext.filesDir, "lang-${SharedPreferencesHelper.getLanguage(applicationContext)}")
-            val eventsDir = File(languageDir, "letter-sound-learning-events")
-            val csvFile = File(eventsDir, "${event.androidId}_${BuildConfig.VERSION_CODE}_letter-sound-learning-events_${date}.csv")
-
-            if (date != dateOfPreviousEvent) {
-                // Reset file content, and prepare the headers for a new CSV file
-                Timber.i("csvFile: ${csvFile}")
-                stringWriter = StringWriter()
-                csvPrinter = CSVPrinter(stringWriter, CSVFormat.DEFAULT.builder().setHeader(
-                    "id",
-                    "timestamp",
-                    "package_name",
-                    "additional_data",
-                    "research_experiment",
-                    "experiment_group",
-                    "letter_sound_letters",
-                    "letter_sound_sounds",
-                    "letter_sound_id"
-                ).get())
-            }
-            csvPrinter?.printRecord(
-                event.id,
-                event.timestamp.timeInMillis / 1_000,
-                event.packageName,
-                event.additionalData,
-                event.researchExperiment?.ordinal,
-                event.experimentGroup?.ordinal,
-                event.letterSoundLetters,
-                event.letterSoundSounds,
-                event.letterSoundId
-            )
-            csvPrinter?.flush()
-
-            // Write the content to the CSV file
-            val csvFileContent = stringWriter.toString()
-            FileUtils.writeStringToFile(csvFile, csvFileContent, "UTF-8")
-
-            dateOfPreviousEvent = date
-        }
-
-        Timber.i("exportLetterSoundLearningEvents complete!")
-    }
-
-    
     private fun exportWordLearningEvents() {
         Timber.i("exportWordLearningEvents")
 

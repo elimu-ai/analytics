@@ -3,10 +3,7 @@ package ai.elimu.analytics.utils
 import ai.elimu.analytics.utils.receiver.ErrorResultReceiver
 import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.enums.content.NumeracySkill
-import ai.elimu.model.v2.gson.content.LetterGson
-import ai.elimu.model.v2.gson.content.LetterSoundGson
 import ai.elimu.model.v2.gson.content.NumberGson
-import ai.elimu.model.v2.gson.content.SoundGson
 import ai.elimu.model.v2.gson.content.StoryBookGson
 import ai.elimu.model.v2.gson.content.VideoGson
 import ai.elimu.model.v2.gson.content.WordGson
@@ -16,7 +13,6 @@ import android.content.Intent
 import android.util.Log
 import android.widget.Toast
 import org.json.JSONObject
-import java.util.stream.Collectors
 
 /**
  * A utility class that makes it easier for other apps to report learning events to the receivers
@@ -88,50 +84,6 @@ object LearningEventUtil {
         }
     }
 
-    /**
-     * @param letterSoundGson The letter-sound correspondence that the student is learning.
-     * @param additionalData Any additional data related to the learning event, e.g. `{'is_letter_pressed':true}`
-     * @param context Needed to fetch the `packageName` of the application where the event occurred.
-     * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
-     */
-    @Deprecated("Replaced by reportLiteracyLearningEvent")
-    fun reportLetterSoundLearningEvent(
-        letterSoundGson: LetterSoundGson,
-        additionalData: JSONObject? = null,
-        context: Context,
-        analyticsApplicationId: String
-    ) {
-        Log.i(this::class.simpleName, "reportLetterSoundLearningEvent")
-
-        try {
-            val broadcastIntent = Intent()
-            broadcastIntent.setPackage(analyticsApplicationId)
-            broadcastIntent.setAction("ai.elimu.intent.action.LETTER_SOUND_LEARNING_EVENT")
-            broadcastIntent.putExtra(BundleKeys.KEY_PACKAGE_NAME, context.packageName)
-            additionalData?.let {
-                broadcastIntent.putExtra(BundleKeys.KEY_ADDITIONAL_DATA, additionalData.toString())
-            }
-
-            val letterSoundLetters: ArrayList<String> = ArrayList(
-                letterSoundGson.letters.map { it.text }
-            )
-            broadcastIntent.putStringArrayListExtra(BundleKeys.KEY_LETTER_SOUND_LETTERS, letterSoundLetters)
-
-            val letterSoundSounds: ArrayList<String> = ArrayList(
-                letterSoundGson.sounds.map { it.valueIpa }
-            )
-            broadcastIntent.putStringArrayListExtra(BundleKeys.KEY_LETTER_SOUND_SOUNDS, letterSoundSounds)
-
-            letterSoundGson.id?.let {
-                broadcastIntent.putExtra(BundleKeys.KEY_LETTER_SOUND_ID, letterSoundGson.id)
-            }
-
-            context.sendOrderedBroadcast(broadcastIntent, null, ErrorResultReceiver(), null, Activity.RESULT_OK, null, null)
-        } catch (e: Exception) {
-            Log.e(this::class.simpleName, "Error during Intent preparation", e)
-            Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
-        }
-    }
 
     /**
      * @param wordGson The word that the student is learning.
