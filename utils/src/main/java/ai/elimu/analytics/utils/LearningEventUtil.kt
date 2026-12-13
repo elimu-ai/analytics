@@ -3,7 +3,6 @@ package ai.elimu.analytics.utils
 import ai.elimu.analytics.utils.receiver.ErrorResultReceiver
 import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.enums.content.NumeracySkill
-import ai.elimu.model.v2.gson.content.VideoGson
 import ai.elimu.model.v2.gson.content.WordGson
 import android.app.Activity
 import android.content.Context
@@ -109,40 +108,6 @@ object LearningEventUtil {
             broadcastIntent.putExtra(BundleKeys.KEY_WORD_TEXT, wordGson.text)
             wordGson.id?.let {
                 broadcastIntent.putExtra(BundleKeys.KEY_WORD_ID, wordGson.id)
-            }
-
-            context.sendOrderedBroadcast(broadcastIntent, null, ErrorResultReceiver(), null, Activity.RESULT_OK, null, null)
-        } catch (e: Exception) {
-            Log.e(this::class.simpleName, "Error during Intent preparation", e)
-            Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    /**
-     * @param videoGson The video that the student is learning from.
-     * @param additionalData Any additional data related to the learning event, e.g. `{'is_video_paused':true}`
-     * @param context Needed to fetch the `packageName` of the application where the event occurred.
-     * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
-     */
-    fun reportVideoLearningEvent(
-        videoGson: VideoGson,
-        additionalData: JSONObject? = null,
-        context: Context,
-        analyticsApplicationId: String
-    ) {
-        Log.i(this::class.simpleName, "reportVideoLearningEvent")
-
-        try {
-            val broadcastIntent = Intent()
-            broadcastIntent.setPackage(analyticsApplicationId)
-            broadcastIntent.setAction("ai.elimu.intent.action.VIDEO_LEARNING_EVENT")
-            broadcastIntent.putExtra(BundleKeys.KEY_PACKAGE_NAME, context.packageName)
-            additionalData?.let {
-                broadcastIntent.putExtra(BundleKeys.KEY_ADDITIONAL_DATA, additionalData.toString())
-            }
-            broadcastIntent.putExtra(BundleKeys.KEY_VIDEO_TITLE, videoGson.title)
-            videoGson.id?.let {
-                broadcastIntent.putExtra(BundleKeys.KEY_VIDEO_ID, videoGson.id)
             }
 
             context.sendOrderedBroadcast(broadcastIntent, null, ErrorResultReceiver(), null, Activity.RESULT_OK, null, null)

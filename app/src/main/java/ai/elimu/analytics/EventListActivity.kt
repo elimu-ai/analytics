@@ -89,10 +89,6 @@ class EventListActivity : AppCompatActivity() {
                     EventListAdapter.EventTypeCount(
                         getString(R.string.event_label_word_learning,
                             roomDb.wordLearningEventDao().getCount())
-                    ),
-                    EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_video_learning,
-                            roomDb.videoLearningEventDao().getCount())
                     )
                 )
                 runOnUiThread {
