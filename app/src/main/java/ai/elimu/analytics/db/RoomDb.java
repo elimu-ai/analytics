@@ -17,7 +17,6 @@ import ai.elimu.analytics.dao.LiteracyAssessmentEventDao;
 import ai.elimu.analytics.dao.LiteracyLearningEventDao;
 import ai.elimu.analytics.dao.NumeracyAssessmentEventDao;
 import ai.elimu.analytics.dao.NumeracyLearningEventDao;
-import ai.elimu.analytics.dao.WordLearningEventDao;
 import ai.elimu.analytics.db.converter.IntListConverter;
 import ai.elimu.analytics.db.converter.LongCalendarConverter;
 import ai.elimu.analytics.db.converter.LongListConverter;
@@ -27,17 +26,14 @@ import ai.elimu.analytics.entity.LiteracyAssessmentEvent;
 import ai.elimu.analytics.entity.LiteracyLearningEvent;
 import ai.elimu.analytics.entity.NumeracyAssessmentEvent;
 import ai.elimu.analytics.entity.NumeracyLearningEvent;
-import ai.elimu.analytics.entity.WordLearningEvent;
 import timber.log.Timber;
 
-@Database(version = 15, entities = {
+@Database(version = 16, entities = {
         LiteracyAssessmentEvent.class,
         LiteracyLearningEvent.class,
 
         NumeracyAssessmentEvent.class,
-        NumeracyLearningEvent.class,
-
-        WordLearningEvent.class
+        NumeracyLearningEvent.class
 })
 @TypeConverters({
         IntListConverter.class,
@@ -52,8 +48,6 @@ public abstract class RoomDb extends RoomDatabase {
 
     public abstract NumeracyAssessmentEventDao numeracyAssessmentEventDao();
     public abstract NumeracyLearningEventDao numeracyLearningEventDao();
-
-    public abstract WordLearningEventDao wordLearningEventDao();
 
     private static volatile RoomDb INSTANCE;
 
@@ -84,7 +78,8 @@ public abstract class RoomDb extends RoomDatabase {
                                     MIGRATION_11_12,
                                     MIGRATION_12_13,
                                     MIGRATION_13_14,
-                                    MIGRATION_14_15
+                                    MIGRATION_14_15,
+                                    MIGRATION_15_16
                             )
                             .build();
                 }
@@ -260,6 +255,17 @@ public abstract class RoomDb extends RoomDatabase {
             Timber.i("migrate (" + database.getVersion() + " --> 15");
 
             String sql = "DROP TABLE IF EXISTS `VideoLearningEvent`";
+            Timber.i("sql: %s", sql);
+            database.execSQL(sql);
+        }
+    };
+
+    private static final Migration MIGRATION_15_16 = new Migration(15, 16) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            Timber.i("migrate (" + database.getVersion() + " --> 16)");
+
+            String sql = "DROP TABLE IF EXISTS `WordLearningEvent`";
             Timber.i("sql: %s", sql);
             database.execSQL(sql);
         }

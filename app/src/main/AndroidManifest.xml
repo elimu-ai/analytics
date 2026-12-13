@@ -60,13 +60,6 @@
                 <action android:name="ai.elimu.intent.action.NUMERACY_LEARNING_EVENT" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".receiver.WordLearningEventReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="ai.elimu.intent.action.WORD_LEARNING_EVENT" />
-            </intent-filter>
-        </receiver>
 
         <provider
             android:name=".provider.LiteracyAssessmentEventProvider"
@@ -76,11 +69,6 @@
         <provider
             android:name=".provider.NumeracyAssessmentEventProvider"
             android:authorities="${applicationId}.provider.numeracy_assessment_event_provider"
-            android:enabled="true"
-            android:exported="true" />
-        <provider
-            android:name=".provider.WordLearningEventProvider"
-            android:authorities="${applicationId}.provider.word_learning_event_provider"
             android:enabled="true"
             android:exported="true" />
     </application>
