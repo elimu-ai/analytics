@@ -3,7 +3,6 @@ package ai.elimu.analytics.utils
 import ai.elimu.analytics.utils.receiver.ErrorResultReceiver
 import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.enums.content.NumeracySkill
-import ai.elimu.model.v2.gson.content.StoryBookGson
 import ai.elimu.model.v2.gson.content.VideoGson
 import ai.elimu.model.v2.gson.content.WordGson
 import android.app.Activity
@@ -110,41 +109,6 @@ object LearningEventUtil {
             broadcastIntent.putExtra(BundleKeys.KEY_WORD_TEXT, wordGson.text)
             wordGson.id?.let {
                 broadcastIntent.putExtra(BundleKeys.KEY_WORD_ID, wordGson.id)
-            }
-
-            context.sendOrderedBroadcast(broadcastIntent, null, ErrorResultReceiver(), null, Activity.RESULT_OK, null, null)
-        } catch (e: Exception) {
-            Log.e(this::class.simpleName, "Error during Intent preparation", e)
-            Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    /**
-     * @param storyBookGson The storybook that the student is learning from.
-     * @param additionalData Any additional data related to the learning event, e.g. `{'time_spent_per_chapter_ms':[7500,12900,34422,5023]}`
-     * @param context Needed to fetch the `packageName` of the application where the event occurred.
-     * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
-     */
-    @Deprecated("Replaced by reportLiteracyLearningEvent")
-    fun reportStoryBookLearningEvent(
-        storyBookGson: StoryBookGson,
-        additionalData: JSONObject? = null,
-        context: Context,
-        analyticsApplicationId: String
-    ) {
-        Log.i(this::class.simpleName, "reportStoryBookLearningEvent")
-
-        try {
-            val broadcastIntent = Intent()
-            broadcastIntent.setPackage(analyticsApplicationId)
-            broadcastIntent.setAction("ai.elimu.intent.action.STORYBOOK_LEARNING_EVENT")
-            broadcastIntent.putExtra(BundleKeys.KEY_PACKAGE_NAME, context.packageName)
-            additionalData?.let {
-                broadcastIntent.putExtra(BundleKeys.KEY_ADDITIONAL_DATA, additionalData.toString())
-            }
-            broadcastIntent.putExtra(BundleKeys.KEY_STORYBOOK_TITLE, storyBookGson.title)
-            storyBookGson.id?.let {
-                broadcastIntent.putExtra(BundleKeys.KEY_STORYBOOK_ID, storyBookGson.id)
             }
 
             context.sendOrderedBroadcast(broadcastIntent, null, ErrorResultReceiver(), null, Activity.RESULT_OK, null, null)
