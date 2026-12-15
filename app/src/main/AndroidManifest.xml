@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="ai.elimu.analytics">
 
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Needed to look up the versionCode of the apps reporting events (package visibility, Android 11+) -->
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- Needed to look up the versionCode of the apps reporting events (package visibility, Android 11+).
+         A <queries> list is not used, since the set of apps reporting events is open-ended. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
 
     <permission android:name="${applicationId}.provider.READ" />
 
