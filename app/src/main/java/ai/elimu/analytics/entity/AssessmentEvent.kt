@@ -14,6 +14,12 @@ abstract class AssessmentEvent : BaseEntity() {
 
     lateinit var packageName: String
 
+    /**
+     * The `versionCode` of the app that reported the event. Defaults to `0` for events
+     * reported by apps using an older version of the utils library.
+     */
+    var versionCode: Int = 0
+
     lateinit var timestamp: Calendar
 
     /**

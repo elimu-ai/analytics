@@ -2,6 +2,7 @@ package ai.elimu.analytics.receiver
 
 import ai.elimu.analytics.db.RoomDb
 import ai.elimu.analytics.entity.LiteracyAssessmentEvent
+import ai.elimu.analytics.util.VersionHelper
 import ai.elimu.analytics.utils.BundleKeys
 import ai.elimu.analytics.utils.research.ExperimentAssignmentHelper
 import ai.elimu.model.v2.enums.analytics.ContentType
@@ -40,6 +41,8 @@ class LiteracyAssessmentEventReceiver : BroadcastReceiver() {
                 throw IllegalArgumentException("Missing packageName")
             }
             event.packageName = packageName
+
+            event.versionCode = VersionHelper.getAppVersionCode(context, packageName)
 
             val timestamp: Calendar = Calendar.getInstance()
             event.timestamp = timestamp

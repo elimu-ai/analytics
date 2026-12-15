@@ -22,6 +22,20 @@ object VersionHelper {
     }
 
     /**
+     * @param packageName The package name of another installed app, e.g. the app that reported an event.
+     * @return The other app's version code, or `0` if the app is not found.
+     */
+    @JvmStatic
+    fun getAppVersionCode(context: Context, packageName: String): Int {
+        return try {
+            context.packageManager.getPackageInfo(packageName, 0).longVersionCode.toInt()
+        } catch (e: PackageManager.NameNotFoundException) {
+            Timber.w(e, "Could not find versionCode for packageName: $packageName")
+            0
+        }
+    }
+
+    /**
      * Stores the version code of the application currently installed. And detects upgrades from previously installed
      * versions.
      */
