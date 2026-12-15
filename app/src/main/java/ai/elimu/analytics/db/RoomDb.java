@@ -28,7 +28,7 @@ import ai.elimu.analytics.entity.NumeracyAssessmentEvent;
 import ai.elimu.analytics.entity.NumeracyLearningEvent;
 import timber.log.Timber;
 
-@Database(version = 16, entities = {
+@Database(version = 17, entities = {
         LiteracyAssessmentEvent.class,
         LiteracyLearningEvent.class,
 
@@ -79,7 +79,8 @@ public abstract class RoomDb extends RoomDatabase {
                                     MIGRATION_12_13,
                                     MIGRATION_13_14,
                                     MIGRATION_14_15,
-                                    MIGRATION_15_16
+                                    MIGRATION_15_16,
+                                    MIGRATION_16_17
                             )
                             .build();
                 }
@@ -268,6 +269,25 @@ public abstract class RoomDb extends RoomDatabase {
             String sql = "DROP TABLE IF EXISTS `WordLearningEvent`";
             Timber.i("sql: %s", sql);
             database.execSQL(sql);
+        }
+    };
+
+    private static final Migration MIGRATION_16_17 = new Migration(16, 17) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            Timber.i("migrate (" + database.getVersion() + " --> 17)");
+
+            String[] tables = {
+                    "LiteracyAssessmentEvent",
+                    "LiteracyLearningEvent",
+                    "NumeracyAssessmentEvent",
+                    "NumeracyLearningEvent"
+            };
+            for (String table : tables) {
+                String sql = "ALTER TABLE `" + table + "` ADD COLUMN `versionCode` INTEGER NOT NULL DEFAULT 0";
+                Timber.i("sql: %s", sql);
+                database.execSQL(sql);
+            }
         }
     };
 
