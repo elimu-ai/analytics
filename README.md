@@ -16,9 +16,8 @@ The various types of _learning events_ are handled by the Android receivers at [
 
 A _learning event_ is an event without any corresponding testing of the student's mastery of a concept. For example; A student presses a word in a storybook and listens to its pronunciation.
 
-  * `StoryBookLearningEvent`
-  * `WordLearningEvent`
-  * `LetterSoundLearningEvent` (letter-sound correspondence)
+  * `LiteracyLearningEvent`
+  * `NumeracyLearningEvent`
 
 ## Assessment Events
 
@@ -26,8 +25,11 @@ The various types of _assessment events_ are handled by the Android receivers at
 
 An _assessment event_ is an event that involves testing of whether or not the student is able to master a concept. For example; A word is sounded out, and the student is asked select the corresponding written text amongst a list of alternatives (multiple choice).
 
-  * `WordAssessmentEvent`
-  * `LetterSoundAssessmentEvent` (letter-sound correspondence)
+  * `LiteracyAssessmentEvent` (any literacy skill)
+    * `PHONEMIC_AWARENESS` requires `sound_id` in the additional data
+    * `LETTER_IDENTIFICATION` requires `letter_sound_id` in the additional data
+  * `NumeracyAssessmentEvent` (any numeracy skill)
+    * `ORAL_COUNTING` requires `number_values` in the additional data
 
 ## Development 👩🏽‍💻
 

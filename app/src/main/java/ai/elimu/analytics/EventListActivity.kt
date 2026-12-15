@@ -71,36 +71,20 @@ class EventListActivity : AppCompatActivity() {
             try {
                 val eventTypeCounts = listOf(
                     EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_letter_sound_assessment,
-                            roomDb.letterSoundAssessmentEventDao().getCount())
+                        getString(R.string.event_label_literacy_assessment,
+                            roomDb.literacyAssessmentEventDao().getCount())
                     ),
                     EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_letter_sound_learning,
-                            roomDb.letterSoundLearningEventDao().getCount())
+                        getString(R.string.event_label_literacy_learning,
+                            roomDb.literacyLearningEventDao().getCount())
                     ),
                     EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_word_assessment,
-                            roomDb.wordAssessmentEventDao().getCount())
+                        getString(R.string.event_label_numeracy_assessment,
+                            roomDb.numeracyAssessmentEventDao().getCount())
                     ),
                     EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_word_learning,
-                            roomDb.wordLearningEventDao().getCount())
-                    ),
-                    EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_number_assessment,
-                            roomDb.numberAssessmentEventDao().getCount())
-                    ),
-                    EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_number_learning,
-                            roomDb.numberLearningEventDao().getCount())
-                    ),
-                    EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_storybook_learning,
-                            roomDb.storyBookLearningEventDao().getCount())
-                    ),
-                    EventListAdapter.EventTypeCount(
-                        getString(R.string.event_label_video_learning,
-                            roomDb.videoLearningEventDao().getCount())
+                        getString(R.string.event_label_numeracy_learning,
+                            roomDb.numeracyLearningEventDao().getCount())
                     )
                 )
                 runOnUiThread {

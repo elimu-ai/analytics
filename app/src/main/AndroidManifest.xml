@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="ai.elimu.analytics">
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Needed to look up the versionCode of the apps reporting events (package visibility, Android 11+).
+         A <queries> list is not used, since the set of apps reporting events is open-ended. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
 
     <permission android:name="${applicationId}.provider.READ" />
 
@@ -32,96 +39,43 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".receiver.LetterSoundLearningEventReceiver"
+        <receiver android:name=".receiver.LiteracyAssessmentEventReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="ai.elimu.intent.action.LETTER_SOUND_LEARNING_EVENT" />
+                <action android:name="ai.elimu.intent.action.LITERACY_ASSESSMENT_EVENT" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".receiver.LetterSoundAssessmentEventReceiver"
+        <receiver android:name=".receiver.LiteracyLearningEventReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="ai.elimu.intent.action.LETTER_SOUND_ASSESSMENT_EVENT" />
+                <action android:name="ai.elimu.intent.action.LITERACY_LEARNING_EVENT" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".receiver.WordLearningEventReceiver"
+        <receiver android:name=".receiver.NumeracyAssessmentEventReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="ai.elimu.intent.action.WORD_LEARNING_EVENT" />
+                <action android:name="ai.elimu.intent.action.NUMERACY_ASSESSMENT_EVENT" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".receiver.WordAssessmentEventReceiver"
+        <receiver android:name=".receiver.NumeracyLearningEventReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="ai.elimu.intent.action.WORD_ASSESSMENT_EVENT" />
-            </intent-filter>
-        </receiver>
-        <receiver android:name=".receiver.NumberLearningEventReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="ai.elimu.intent.action.NUMBER_LEARNING_EVENT" />
-            </intent-filter>
-        </receiver>
-        <receiver android:name=".receiver.NumberAssessmentEventReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="ai.elimu.intent.action.NUMBER_ASSESSMENT_EVENT" />
-            </intent-filter>
-        </receiver>
-        <receiver android:name=".receiver.StoryBookLearningEventReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="ai.elimu.intent.action.STORYBOOK_LEARNING_EVENT" />
-            </intent-filter>
-        </receiver>
-        <receiver android:name=".receiver.VideoLearningEventReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="ai.elimu.intent.action.VIDEO_LEARNING_EVENT" />
+                <action android:name="ai.elimu.intent.action.NUMERACY_LEARNING_EVENT" />
             </intent-filter>
         </receiver>
 
         <provider
-            android:name=".provider.LetterSoundAssessmentEventProvider"
-            android:authorities="${applicationId}.provider.letter_sound_assessment_event_provider"
+            android:name=".provider.LiteracyAssessmentEventProvider"
+            android:authorities="${applicationId}.provider.literacy_assessment_event_provider"
             android:enabled="true"
             android:exported="true" />
         <provider
-            android:name=".provider.LetterSoundLearningEventProvider"
-            android:authorities="${applicationId}.provider.letter_sound_learning_event_provider"
-            android:enabled="true"
-            android:exported="true" />
-        <provider
-            android:name=".provider.WordAssessmentEventProvider"
-            android:authorities="${applicationId}.provider.word_assessment_event_provider"
-            android:enabled="true"
-            android:exported="true" />
-        <provider
-            android:name=".provider.WordLearningEventProvider"
-            android:authorities="${applicationId}.provider.word_learning_event_provider"
-            android:enabled="true"
-            android:exported="true" />
-        <provider
-            android:name=".provider.NumberAssessmentEventProvider"
-            android:authorities="${applicationId}.provider.number_assessment_event_provider"
-            android:enabled="true"
-            android:exported="true" />
-        <provider
-            android:name=".provider.NumberLearningEventProvider"
-            android:authorities="${applicationId}.provider.number_learning_event_provider"
-            android:enabled="true"
-            android:exported="true" />
-        <provider
-            android:name=".provider.VideoLearningEventProvider"
-            android:authorities="${applicationId}.provider.video_learning_event_provider"
+            android:name=".provider.NumeracyAssessmentEventProvider"
+            android:authorities="${applicationId}.provider.numeracy_assessment_event_provider"
             android:enabled="true"
             android:exported="true" />
     </application>
