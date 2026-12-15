@@ -23,7 +23,7 @@ object AssessmentEventUtil {
      * @param masteryScore A value in the range [0.0, 1.0].
      * @param timeSpentMs The number of milliseconds passed between the student opening the assessment task and submitting a response. E.g. `15000`.
      * @param additionalData Any additional data related to the assessment event, e.g. `{'word_ids_presented':[1,2,3],'word_id_selected':[2]}`
-     * @param context Needed to fetch the `packageName` and `versionCode` of the application where the event occurred.
+     * @param context Needed to fetch the `packageName` of the application where the event occurred.
      * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
      */
     fun reportLiteracyAssessmentEvent(
@@ -41,7 +41,6 @@ object AssessmentEventUtil {
             broadcastIntent.setPackage(analyticsApplicationId)
             broadcastIntent.setAction("ai.elimu.intent.action.LITERACY_ASSESSMENT_EVENT")
             broadcastIntent.putExtra(BundleKeys.KEY_PACKAGE_NAME, context.packageName)
-            broadcastIntent.putExtra(BundleKeys.KEY_APP_VERSION_CODE, getAppVersionCode(context))
             broadcastIntent.putExtra(BundleKeys.KEY_MASTERY_SCORE, masteryScore)
             broadcastIntent.putExtra(BundleKeys.KEY_TIME_SPENT_MS, timeSpentMs)
             additionalData?.let {
@@ -63,7 +62,7 @@ object AssessmentEventUtil {
      * @param masteryScore A value in the range [0.0, 1.0].
      * @param timeSpentMs The number of milliseconds passed between the student opening the assessment task and submitting a response. E.g. `15000`.
      * @param additionalData Any additional data related to the assessment event, e.g. `{'number_values_presented':[10,20,30],'number_value_selected':[20]}`
-     * @param context Needed to fetch the `packageName` and `versionCode` of the application where the event occurred.
+     * @param context Needed to fetch the `packageName` of the application where the event occurred.
      * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
      */
     fun reportNumeracyAssessmentEvent(
@@ -81,7 +80,6 @@ object AssessmentEventUtil {
             broadcastIntent.setPackage(analyticsApplicationId)
             broadcastIntent.setAction("ai.elimu.intent.action.NUMERACY_ASSESSMENT_EVENT")
             broadcastIntent.putExtra(BundleKeys.KEY_PACKAGE_NAME, context.packageName)
-            broadcastIntent.putExtra(BundleKeys.KEY_APP_VERSION_CODE, getAppVersionCode(context))
             broadcastIntent.putExtra(BundleKeys.KEY_MASTERY_SCORE, masteryScore)
             broadcastIntent.putExtra(BundleKeys.KEY_TIME_SPENT_MS, timeSpentMs)
             additionalData?.let {
@@ -94,10 +92,5 @@ object AssessmentEventUtil {
             Log.e(this::class.simpleName, "Error during Intent preparation", e)
             Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
         }
-    }
-
-    @Suppress("DEPRECATION")
-    private fun getAppVersionCode(context: Context): Int {
-        return context.packageManager.getPackageInfo(context.packageName, 0).versionCode
     }
 }

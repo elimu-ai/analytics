@@ -20,7 +20,6 @@ object BundleKeys {
     // AssessmentEvent/LearningEvent
     const val KEY_ANDROID_ID = "android_id"
     const val KEY_PACKAGE_NAME = "package_name"
-    const val KEY_APP_VERSION_CODE = "app_version_code"
     const val KEY_TIMESTAMP = "timestamp"
     const val KEY_ADDITIONAL_DATA = "additional_data"
 
