@@ -2,6 +2,7 @@ package ai.elimu.analytics.receiver
 
 import ai.elimu.analytics.db.RoomDb
 import ai.elimu.analytics.entity.LiteracyAssessmentEvent
+import ai.elimu.analytics.util.VersionHelper
 import ai.elimu.analytics.utils.BundleKeys
 import ai.elimu.analytics.utils.research.ExperimentAssignmentHelper
 import ai.elimu.model.v2.enums.analytics.ContentType
@@ -41,9 +42,7 @@ class LiteracyAssessmentEventReceiver : BroadcastReceiver() {
             }
             event.packageName = packageName
 
-            // Apps using an older version of the utils library do not report their versionCode
-            val versionCode: Int = intent.getIntExtra(BundleKeys.KEY_APP_VERSION_CODE, 0)
-            event.versionCode = versionCode
+            event.versionCode = VersionHelper.getAppVersionCode(context, packageName)
 
             val timestamp: Calendar = Calendar.getInstance()
             event.timestamp = timestamp
