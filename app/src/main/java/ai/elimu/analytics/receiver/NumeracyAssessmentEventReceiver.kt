@@ -41,6 +41,10 @@ class NumeracyAssessmentEventReceiver : BroadcastReceiver() {
             }
             event.packageName = packageName
 
+            // Apps using an older version of the utils library do not report their versionCode
+            val versionCode: Int = intent.getIntExtra(BundleKeys.KEY_APP_VERSION_CODE, 0)
+            event.versionCode = versionCode
+
             val timestamp: Calendar = Calendar.getInstance()
             event.timestamp = timestamp
 
