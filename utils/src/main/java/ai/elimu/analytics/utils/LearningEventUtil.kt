@@ -21,7 +21,7 @@ object LearningEventUtil {
     /**
      * @param literacySkill The literacy skill that the student is learning.
      * @param additionalData Any additional data related to the learning event, e.g. `{'is_word_pressed':true}`
-     * @param context Needed to fetch the `packageName` of the application where the event occurred.
+     * @param context Needed to fetch the `packageName` and `versionCode` of the application where the event occurred.
      * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
      */
     fun reportLiteracyLearningEvent(
@@ -37,6 +37,7 @@ object LearningEventUtil {
             broadcastIntent.setPackage(analyticsApplicationId)
             broadcastIntent.setAction("ai.elimu.intent.action.LITERACY_LEARNING_EVENT")
             broadcastIntent.putExtra(BundleKeys.KEY_PACKAGE_NAME, context.packageName)
+            broadcastIntent.putExtra(BundleKeys.KEY_APP_VERSION_CODE, getAppVersionCode(context))
             additionalData?.let {
                 broadcastIntent.putExtra(BundleKeys.KEY_ADDITIONAL_DATA, additionalData.toString())
             }
@@ -52,7 +53,7 @@ object LearningEventUtil {
     /**
      * @param numeracySkill The numeracy skill that the student is learning.
      * @param additionalData Any additional data related to the learning event, e.g. `{'is_number_pressed':true}`
-     * @param context Needed to fetch the `packageName` of the application where the event occurred.
+     * @param context Needed to fetch the `packageName` and `versionCode` of the application where the event occurred.
      * @param analyticsApplicationId The package name of the analytics application that will receive the Intent and store the event.
      */
     fun reportNumeracyLearningEvent(
@@ -68,6 +69,7 @@ object LearningEventUtil {
             broadcastIntent.setPackage(analyticsApplicationId)
             broadcastIntent.setAction("ai.elimu.intent.action.NUMERACY_LEARNING_EVENT")
             broadcastIntent.putExtra(BundleKeys.KEY_PACKAGE_NAME, context.packageName)
+            broadcastIntent.putExtra(BundleKeys.KEY_APP_VERSION_CODE, getAppVersionCode(context))
             additionalData?.let {
                 broadcastIntent.putExtra(BundleKeys.KEY_ADDITIONAL_DATA, additionalData.toString())
             }
@@ -78,5 +80,10 @@ object LearningEventUtil {
             Log.e(this::class.simpleName, "Error during Intent preparation", e)
             Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
         }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun getAppVersionCode(context: Context): Int {
+        return context.packageManager.getPackageInfo(context.packageName, 0).versionCode
     }
 }
