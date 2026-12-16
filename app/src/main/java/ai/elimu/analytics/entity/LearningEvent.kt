@@ -18,7 +18,7 @@ abstract class LearningEvent : BaseEntity() {
      * The `versionCode` of the app that reported the event. Defaults to `0` for events
      * reported by apps using an older version of the utils library.
      */
-    var versionCode: Int = 0
+    var packageVersion: Int = 0
 
     lateinit var timestamp: Calendar
 
