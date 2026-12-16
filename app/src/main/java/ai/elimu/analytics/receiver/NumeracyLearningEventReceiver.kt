@@ -40,7 +40,8 @@ class NumeracyLearningEventReceiver : BroadcastReceiver() {
             }
             event.packageName = packageName
 
-            event.packageVersion = VersionHelper.getAppVersionCode(context, packageName)
+            val packageVersion: Int = VersionHelper.getAppVersionCode(context, packageName)
+            event.packageVersion = packageVersion
 
             val timestamp: Calendar = Calendar.getInstance()
             event.timestamp = timestamp
