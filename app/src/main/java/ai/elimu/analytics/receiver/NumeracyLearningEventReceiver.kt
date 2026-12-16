@@ -41,6 +41,9 @@ class NumeracyLearningEventReceiver : BroadcastReceiver() {
             event.packageName = packageName
 
             val packageVersion: Int = VersionHelper.getAppVersionCode(context, packageName)
+            if (packageVersion == 0) {
+                throw IllegalArgumentException("Missing packageVersion for ${packageName}")
+            }
             event.packageVersion = packageVersion
 
             val timestamp: Calendar = Calendar.getInstance()
