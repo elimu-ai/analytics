@@ -28,7 +28,7 @@ import ai.elimu.analytics.entity.NumeracyAssessmentEvent;
 import ai.elimu.analytics.entity.NumeracyLearningEvent;
 import timber.log.Timber;
 
-@Database(version = 17, entities = {
+@Database(version = 18, entities = {
         LiteracyAssessmentEvent.class,
         LiteracyLearningEvent.class,
 
@@ -80,7 +80,8 @@ public abstract class RoomDb extends RoomDatabase {
                                     MIGRATION_13_14,
                                     MIGRATION_14_15,
                                     MIGRATION_15_16,
-                                    MIGRATION_16_17
+                                    MIGRATION_16_17,
+                                    MIGRATION_17_18
                             )
                             .build();
                 }
@@ -290,6 +291,53 @@ public abstract class RoomDb extends RoomDatabase {
             }
         }
     };
+
+    private static final Migration MIGRATION_17_18 = new Migration(17, 18) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            Timber.i("migrate (" + database.getVersion() + " --> 18)");
+
+            // Rename versionCode to packageVersion
+            renameVersionCodeColumn(database, "LiteracyAssessmentEvent",
+                    "`literacySkill` TEXT NOT NULL, `contentIds` TEXT, `contentType` TEXT, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `packageVersion` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT NOT NULL, `experimentGroup` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT",
+                    "`literacySkill`, `contentIds`, `contentType`, `androidId`, `packageName`, `timestamp`, `masteryScore`, `timeSpentMs`, `additionalData`, `researchExperiment`, `experimentGroup`, `id`");
+            renameVersionCodeColumn(database, "LiteracyLearningEvent",
+                    "`literacySkill` TEXT NOT NULL, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `packageVersion` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT",
+                    "`literacySkill`, `androidId`, `packageName`, `timestamp`, `additionalData`, `researchExperiment`, `experimentGroup`, `id`");
+            renameVersionCodeColumn(database, "NumeracyAssessmentEvent",
+                    "`numeracySkill` TEXT NOT NULL, `numberValues` TEXT NOT NULL, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `packageVersion` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT NOT NULL, `experimentGroup` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT",
+                    "`numeracySkill`, `numberValues`, `androidId`, `packageName`, `timestamp`, `masteryScore`, `timeSpentMs`, `additionalData`, `researchExperiment`, `experimentGroup`, `id`");
+            renameVersionCodeColumn(database, "NumeracyLearningEvent",
+                    "`numeracySkill` TEXT NOT NULL, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `packageVersion` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT",
+                    "`numeracySkill`, `androidId`, `packageName`, `timestamp`, `additionalData`, `researchExperiment`, `experimentGroup`, `id`");
+        }
+    };
+
+    /**
+     * {@code ALTER TABLE ... RENAME COLUMN} requires SQLite 3.25, which is not available on API 29,
+     * so the table has to be re-created. The AUTOINCREMENT counter is carried over, so that the IDs
+     * of previously deleted events are not reused.
+     */
+    private static void renameVersionCodeColumn(
+            SupportSQLiteDatabase database,
+            String table,
+            String newColumnDefinitions,
+            String unchangedColumnNames
+    ) {
+        String newTable = table + "_new";
+        String[] statements = {
+                "CREATE TABLE `" + newTable + "` (" + newColumnDefinitions + ")",
+                "INSERT INTO `" + newTable + "` (" + unchangedColumnNames + ", `packageVersion`) SELECT " + unchangedColumnNames + ", `versionCode` FROM `" + table + "`",
+                "DELETE FROM sqlite_sequence WHERE name = '" + newTable + "'",
+                "INSERT INTO sqlite_sequence (name, seq) SELECT '" + newTable + "', seq FROM sqlite_sequence WHERE name = '" + table + "'",
+                "DROP TABLE `" + table + "`",
+                "ALTER TABLE `" + newTable + "` RENAME TO `" + table + "`"
+        };
+        for (String sql : statements) {
+            Timber.i("sql: %s", sql);
+            database.execSQL(sql);
+        }
+    }
 
     /**
      * SQLite cannot add a NOT NULL constraint to an existing column, so the table has to be

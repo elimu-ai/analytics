@@ -2,7 +2,6 @@ package ai.elimu.analytics.entity
 
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment
-import androidx.room.ColumnInfo
 import androidx.room.Entity
 import java.util.Calendar
 
@@ -19,7 +18,6 @@ abstract class AssessmentEvent : BaseEntity() {
      * The `versionCode` of the app that reported the event. Defaults to `0` for events
      * reported by apps using an older version of the utils library.
      */
-    @field:ColumnInfo(name = "versionCode")
     var packageVersion: Int = 0
 
     lateinit var timestamp: Calendar
