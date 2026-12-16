@@ -15,8 +15,7 @@ abstract class LearningEvent : BaseEntity() {
     lateinit var packageName: String
 
     /**
-     * The `versionCode` of the app that reported the event. Defaults to `0` for events
-     * reported by apps using an older version of the utils library.
+     * The `versionCode` of the app that reported the event.
      */
     var packageVersion: Int = 0
 

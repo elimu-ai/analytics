@@ -2,28 +2,27 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "fa9f61cba0d5c5422fecad1f403b0eae",
+    "identityHash": "898be6ee159e82fefcfe5b1a38b69a0c",
     "entities": [
       {
-        "tableName": "LetterSoundAssessmentEvent",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`letterSoundLetters` TEXT NOT NULL, `letterSoundSounds` TEXT NOT NULL, `letterSoundId` INTEGER, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
+        "tableName": "LiteracyAssessmentEvent",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`literacySkill` TEXT NOT NULL, `contentIds` TEXT, `contentType` TEXT, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `packageVersion` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT NOT NULL, `experimentGroup` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
         "fields": [
           {
-            "fieldPath": "letterSoundLetters",
-            "columnName": "letterSoundLetters",
+            "fieldPath": "literacySkill",
+            "columnName": "literacySkill",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "letterSoundSounds",
-            "columnName": "letterSoundSounds",
-            "affinity": "TEXT",
-            "notNull": true
+            "fieldPath": "contentIds",
+            "columnName": "contentIds",
+            "affinity": "TEXT"
           },
           {
-            "fieldPath": "letterSoundId",
-            "columnName": "letterSoundId",
-            "affinity": "INTEGER"
+            "fieldPath": "contentType",
+            "columnName": "contentType",
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "androidId",
@@ -35,6 +34,12 @@
             "fieldPath": "packageName",
             "columnName": "packageName",
             "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "packageVersion",
+            "columnName": "packageVersion",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
@@ -63,12 +68,14 @@
           {
             "fieldPath": "researchExperiment",
             "columnName": "researchExperiment",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": true
           },
           {
             "fieldPath": "experimentGroup",
             "columnName": "experimentGroup",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": true
           },
           {
             "fieldPath": "id",
@@ -84,37 +91,14 @@
         }
       },
       {
-        "tableName": "LetterSoundLearningEvent",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`letterSoundLetterTexts` TEXT NOT NULL, `letterSoundSoundValuesIpa` TEXT NOT NULL, `letterSoundLetters` TEXT NOT NULL, `letterSoundSounds` TEXT NOT NULL, `letterSoundId` INTEGER, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
+        "tableName": "LiteracyLearningEvent",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`literacySkill` TEXT NOT NULL, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `packageVersion` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
         "fields": [
           {
-            "fieldPath": "letterSoundLetterTexts",
-            "columnName": "letterSoundLetterTexts",
+            "fieldPath": "literacySkill",
+            "columnName": "literacySkill",
             "affinity": "TEXT",
             "notNull": true
-          },
-          {
-            "fieldPath": "letterSoundSoundValuesIpa",
-            "columnName": "letterSoundSoundValuesIpa",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "letterSoundLetters",
-            "columnName": "letterSoundLetters",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "letterSoundSounds",
-            "columnName": "letterSoundSounds",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "letterSoundId",
-            "columnName": "letterSoundId",
-            "affinity": "INTEGER"
           },
           {
             "fieldPath": "androidId",
@@ -126,6 +110,12 @@
             "fieldPath": "packageName",
             "columnName": "packageName",
             "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "packageVersion",
+            "columnName": "packageVersion",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
@@ -163,19 +153,20 @@
         }
       },
       {
-        "tableName": "WordAssessmentEvent",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`wordText` TEXT NOT NULL, `wordId` INTEGER, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
+        "tableName": "NumeracyAssessmentEvent",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`numeracySkill` TEXT NOT NULL, `numberValues` TEXT NOT NULL, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `packageVersion` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT NOT NULL, `experimentGroup` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
         "fields": [
           {
-            "fieldPath": "wordText",
-            "columnName": "wordText",
+            "fieldPath": "numeracySkill",
+            "columnName": "numeracySkill",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "wordId",
-            "columnName": "wordId",
-            "affinity": "INTEGER"
+            "fieldPath": "numberValues",
+            "columnName": "numberValues",
+            "affinity": "TEXT",
+            "notNull": true
           },
           {
             "fieldPath": "androidId",
@@ -187,6 +178,12 @@
             "fieldPath": "packageName",
             "columnName": "packageName",
             "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "packageVersion",
+            "columnName": "packageVersion",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
@@ -215,12 +212,14 @@
           {
             "fieldPath": "researchExperiment",
             "columnName": "researchExperiment",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": true
           },
           {
             "fieldPath": "experimentGroup",
             "columnName": "experimentGroup",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": true
           },
           {
             "fieldPath": "id",
@@ -236,19 +235,14 @@
         }
       },
       {
-        "tableName": "WordLearningEvent",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`wordText` TEXT NOT NULL, `wordId` INTEGER, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
+        "tableName": "NumeracyLearningEvent",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`numeracySkill` TEXT NOT NULL, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `packageVersion` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
         "fields": [
           {
-            "fieldPath": "wordText",
-            "columnName": "wordText",
+            "fieldPath": "numeracySkill",
+            "columnName": "numeracySkill",
             "affinity": "TEXT",
             "notNull": true
-          },
-          {
-            "fieldPath": "wordId",
-            "columnName": "wordId",
-            "affinity": "INTEGER"
           },
           {
             "fieldPath": "androidId",
@@ -263,269 +257,9 @@
             "notNull": true
           },
           {
-            "fieldPath": "timestamp",
-            "columnName": "timestamp",
+            "fieldPath": "packageVersion",
+            "columnName": "packageVersion",
             "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "additionalData",
-            "columnName": "additionalData",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "researchExperiment",
-            "columnName": "researchExperiment",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "experimentGroup",
-            "columnName": "experimentGroup",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER"
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": true,
-          "columnNames": [
-            "id"
-          ]
-        }
-      },
-      {
-        "tableName": "NumberAssessmentEvent",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`numberValue` INTEGER NOT NULL, `numberSymbol` TEXT, `numberId` INTEGER, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `masteryScore` REAL NOT NULL, `timeSpentMs` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
-        "fields": [
-          {
-            "fieldPath": "numberValue",
-            "columnName": "numberValue",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "numberSymbol",
-            "columnName": "numberSymbol",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "numberId",
-            "columnName": "numberId",
-            "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "androidId",
-            "columnName": "androidId",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "packageName",
-            "columnName": "packageName",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "timestamp",
-            "columnName": "timestamp",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "masteryScore",
-            "columnName": "masteryScore",
-            "affinity": "REAL",
-            "notNull": true
-          },
-          {
-            "fieldPath": "timeSpentMs",
-            "columnName": "timeSpentMs",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "additionalData",
-            "columnName": "additionalData",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "researchExperiment",
-            "columnName": "researchExperiment",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "experimentGroup",
-            "columnName": "experimentGroup",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER"
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": true,
-          "columnNames": [
-            "id"
-          ]
-        }
-      },
-      {
-        "tableName": "NumberLearningEvent",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`numberValue` INTEGER NOT NULL, `numberSymbol` TEXT, `numberId` INTEGER, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
-        "fields": [
-          {
-            "fieldPath": "numberValue",
-            "columnName": "numberValue",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "numberSymbol",
-            "columnName": "numberSymbol",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "numberId",
-            "columnName": "numberId",
-            "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "androidId",
-            "columnName": "androidId",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "packageName",
-            "columnName": "packageName",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "timestamp",
-            "columnName": "timestamp",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "additionalData",
-            "columnName": "additionalData",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "researchExperiment",
-            "columnName": "researchExperiment",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "experimentGroup",
-            "columnName": "experimentGroup",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER"
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": true,
-          "columnNames": [
-            "id"
-          ]
-        }
-      },
-      {
-        "tableName": "StoryBookLearningEvent",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`storyBookTitle` TEXT NOT NULL, `storyBookId` INTEGER, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
-        "fields": [
-          {
-            "fieldPath": "storyBookTitle",
-            "columnName": "storyBookTitle",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "storyBookId",
-            "columnName": "storyBookId",
-            "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "androidId",
-            "columnName": "androidId",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "packageName",
-            "columnName": "packageName",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "timestamp",
-            "columnName": "timestamp",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "additionalData",
-            "columnName": "additionalData",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "researchExperiment",
-            "columnName": "researchExperiment",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "experimentGroup",
-            "columnName": "experimentGroup",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER"
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": true,
-          "columnNames": [
-            "id"
-          ]
-        }
-      },
-      {
-        "tableName": "VideoLearningEvent",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`videoTitle` TEXT NOT NULL, `videoId` INTEGER, `androidId` TEXT NOT NULL, `packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `additionalData` TEXT, `researchExperiment` TEXT, `experimentGroup` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT)",
-        "fields": [
-          {
-            "fieldPath": "videoTitle",
-            "columnName": "videoTitle",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "videoId",
-            "columnName": "videoId",
-            "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "androidId",
-            "columnName": "androidId",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "packageName",
-            "columnName": "packageName",
-            "affinity": "TEXT",
             "notNull": true
           },
           {
@@ -565,7 +299,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fa9f61cba0d5c5422fecad1f403b0eae')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '898be6ee159e82fefcfe5b1a38b69a0c')"
     ]
   }
 }
