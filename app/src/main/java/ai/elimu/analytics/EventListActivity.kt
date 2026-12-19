@@ -3,6 +3,7 @@ package ai.elimu.analytics
 import ai.elimu.analytics.databinding.ActivityEventListBinding
 import ai.elimu.analytics.db.RoomDb
 import ai.elimu.analytics.util.Clipboard
+import ai.elimu.analytics.util.SharedPreferencesHelper.getLanguage
 import ai.elimu.analytics.utils.research.ExperimentAssignmentHelper
 import ai.elimu.common.utils.ui.setLightStatusBar
 import ai.elimu.common.utils.ui.setStatusBarColorCompat
@@ -25,6 +26,15 @@ class EventListActivity : AppCompatActivity() {
 
         binding = ActivityEventListBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Display the chosen language in the action bar
+        getLanguage(applicationContext)?.let { language ->
+            supportActionBar?.subtitle = getString(
+                R.string.language_selection_value,
+                language.englishName,
+                language.nativeName
+            )
+        }
 
         val androidId: String? = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID)
         if (androidId?.isEmpty() == false) {
