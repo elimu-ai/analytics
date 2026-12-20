@@ -2,6 +2,7 @@ package ai.elimu.analytics.receiver
 
 import ai.elimu.analytics.db.RoomDb
 import ai.elimu.analytics.entity.LiteracyLearningEvent
+import ai.elimu.analytics.util.AudioVolumeHelper
 import ai.elimu.analytics.util.VersionHelper
 import ai.elimu.analytics.utils.BundleKeys
 import ai.elimu.analytics.utils.research.ExperimentAssignmentHelper
@@ -55,7 +56,7 @@ class LiteracyLearningEventReceiver : BroadcastReceiver() {
             val experimentGroup = ExperimentAssignmentHelper.getExperimentGroup(context)
             event.experimentGroup = experimentGroup
 
-            val additionalData: String? = intent.getStringExtra(BundleKeys.KEY_ADDITIONAL_DATA)
+            val additionalData: String? = AudioVolumeHelper.addAudioVolume(context, intent.getStringExtra(BundleKeys.KEY_ADDITIONAL_DATA))
             event.additionalData = additionalData
 
             val literacySkillName: String = intent.getStringExtra(BundleKeys.KEY_LITERACY_SKILL) ?: ""
