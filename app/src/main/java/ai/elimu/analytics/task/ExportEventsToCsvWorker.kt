@@ -74,7 +74,6 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 Timber.i("csvFile: ${csvFile}")
                 stringWriter = StringWriter()
                 csvPrinter = CSVPrinter(stringWriter, CSVFormat.DEFAULT.builder().setHeader(
-                    "id",
                     "timestamp",
                     "package_name",
                     "package_version",
@@ -87,7 +86,6 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 ).get())
             }
             csvPrinter?.printRecord(
-                event.id,
                 event.timestamp.timeInMillis / 1_000,
                 event.packageName,
                 event.packageVersion,
@@ -139,7 +137,6 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 Timber.i("csvFile: ${csvFile}")
                 stringWriter = StringWriter()
                 csvPrinter = CSVPrinter(stringWriter, CSVFormat.DEFAULT.builder().setHeader(
-                    "id",
                     "timestamp",
                     "package_name",
                     "package_version",
@@ -150,7 +147,6 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 ).get())
             }
             csvPrinter?.printRecord(
-                event.id,
                 event.timestamp.timeInMillis / 1_000,
                 event.packageName,
                 event.packageVersion,
@@ -200,7 +196,6 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 Timber.i("csvFile: ${csvFile}")
                 stringWriter = StringWriter()
                 csvPrinter = CSVPrinter(stringWriter, CSVFormat.DEFAULT.builder().setHeader(
-                    "id",
                     "timestamp",
                     "package_name",
                     "package_version",
@@ -213,7 +208,6 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 ).get())
             }
             csvPrinter?.printRecord(
-                event.id,
                 event.timestamp.timeInMillis / 1_000,
                 event.packageName,
                 event.packageVersion,
@@ -265,7 +259,6 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 Timber.i("csvFile: ${csvFile}")
                 stringWriter = StringWriter()
                 csvPrinter = CSVPrinter(stringWriter, CSVFormat.DEFAULT.builder().setHeader(
-                    "id",
                     "timestamp",
                     "package_name",
                     "package_version",
@@ -276,7 +269,6 @@ class ExportEventsToCsvWorker(context: Context, workerParams: WorkerParameters) 
                 ).get())
             }
             csvPrinter?.printRecord(
-                event.id,
                 event.timestamp.timeInMillis / 1_000,
                 event.packageName,
                 event.packageVersion,
