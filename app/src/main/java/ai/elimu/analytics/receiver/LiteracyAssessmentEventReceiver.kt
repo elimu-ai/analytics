@@ -96,6 +96,18 @@ class LiteracyAssessmentEventReceiver : BroadcastReceiver() {
                 val soundId: Long = additionalDataJSONObject.getLong("sound_id")
                 event.contentIds = listOf(soundId)
                 event.contentType = ContentType.SOUND
+            } else if (literacySkill == LiteracySkill.SYLLABLE_NAMING) {
+                val additionalDataJSONObject = JSONObject(additionalData)
+                if (!additionalDataJSONObject.has("letter_sound_ids")) {
+                    throw IllegalArgumentException("Missing letter_sound_ids")
+                }
+                val letterSoundIdsJSONArray = additionalDataJSONObject.getJSONArray("letter_sound_ids")
+                if (letterSoundIdsJSONArray.length() == 0) {
+                    throw IllegalArgumentException("Empty letter_sound_ids")
+                }
+                // A syllable is identified by its letter-sounds, in reading order
+                event.contentIds = List(letterSoundIdsJSONArray.length()) { letterSoundIdsJSONArray.getLong(it) }
+                event.contentType = ContentType.LETTER_SOUND
             }
 
             // Store the event in the database
