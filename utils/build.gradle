@@ -15,7 +15,7 @@ android {
         minSdkVersion 29
         targetSdkVersion 36
         versionCode 4005006
-        versionName "4.5.6-SNAPSHOT"
+        versionName "4.5.6"
     }
 
     buildTypes {
