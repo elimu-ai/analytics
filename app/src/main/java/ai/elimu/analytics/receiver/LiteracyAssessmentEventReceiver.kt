@@ -108,6 +108,14 @@ class LiteracyAssessmentEventReceiver : BroadcastReceiver() {
                 // A syllable is identified by its letter-sounds, in reading order
                 event.contentIds = List(letterSoundIdsJSONArray.length()) { letterSoundIdsJSONArray.getLong(it) }
                 event.contentType = ContentType.LETTER_SOUND
+            } else if (literacySkill == LiteracySkill.FAMILIAR_WORD_READING) {
+                val additionalDataJSONObject = JSONObject(additionalData)
+                if (!additionalDataJSONObject.has("word_id")) {
+                    throw IllegalArgumentException("Missing word_id")
+                }
+                val wordId: Long = additionalDataJSONObject.getLong("word_id")
+                event.contentIds = listOf(wordId)
+                event.contentType = ContentType.WORD
             }
 
             // Store the event in the database
